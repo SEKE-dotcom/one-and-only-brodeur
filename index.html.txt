@@ -1,0 +1,758 @@
+index.html
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f4">
+<title>One and Only Brodeur ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream:#fffafb;
+  --light:#fff0f4;
+  --blush:#f8c8dc;
+  --rose:#e58ca8;
+  --deep:#b85d79;
+  --gold:#d4af72;
+  --dark:#4a3b40;
+  --muted:#806d74;
+  --white:#fff;
+  --shadow:0 10px 30px rgba(184,93,121,.13);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);
+  color:var(--dark);
+  font-family:'Montserrat',sans-serif;
+  line-height:1.8;
+  overflow-x:hidden;
+}
+h1,h2,h3{
+  font-family:'Cormorant Garamond',serif;
+  color:var(--deep);
+  line-height:1.2;
+}
+.script{font-family:'Great Vibes',cursive;color:var(--rose)}
+button{font-family:inherit}
+#floating-bg{
+  position:fixed;inset:0;pointer-events:none;
+  overflow:hidden;z-index:0;
+}
+.float{
+  position:absolute;bottom:-50px;
+  color:var(--blush);opacity:.65;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+.top-controls{
+  position:fixed;right:14px;top:14px;z-index:100;
+  display:flex;gap:8px;
+}
+.glass-btn{
+  border:1px solid var(--blush);
+  background:rgba(255,255,255,.9);
+  color:var(--deep);border-radius:30px;
+  padding:9px 14px;cursor:pointer;
+  box-shadow:var(--shadow);font-size:.8rem;
+}
+#welcome{
+  min-height:100svh;display:flex;align-items:center;
+  justify-content:center;text-align:center;padding:30px 20px;
+  position:relative;z-index:2;
+  background:radial-gradient(circle,#fff 0%,#fff0f4 100%);
+}
+.welcome-content{max-width:650px}
+.welcome-label{
+  letter-spacing:4px;text-transform:uppercase;
+  color:var(--rose);font-size:.75rem;margin-bottom:20px;
+}
+.welcome-title{font-size:clamp(3.5rem,10vw,6rem);margin-bottom:8px}
+.welcome-subtitle{font-size:clamp(1.7rem,5vw,2.6rem);margin-bottom:20px}
+.welcome-desc{color:var(--muted);max-width:480px;margin:0 auto 30px}
+.primary-btn{
+  background:linear-gradient(135deg,var(--rose),var(--deep));
+  border:0;color:white;padding:14px 32px;border-radius:40px;
+  cursor:pointer;font-size:1rem;box-shadow:var(--shadow);
+  transition:.3s;
+}
+.primary-btn:hover{transform:translateY(-3px)}
+#main{display:none;position:relative;z-index:2}
+#main.visible{display:block;animation:fade .9s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+section{max-width:1050px;margin:auto;padding:75px 22px}
+.section-heading{text-align:center;margin-bottom:42px}
+.section-heading h2{font-size:clamp(2.3rem,6vw,3.5rem)}
+.section-heading p{color:var(--muted);font-size:.9rem}
+.divider{width:65px;height:2px;background:var(--blush);margin:17px auto}
+.reveal{
+  opacity:0;transform:translateY(25px);
+  transition:opacity .8s,transform .8s;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.intro-card{
+  max-width:750px;margin:auto;text-align:center;
+  padding:35px;background:white;border-radius:20px;
+  box-shadow:var(--shadow);border:1px solid var(--light);
+}
+.intro-card p{color:var(--muted);margin:12px 0}
+.intro-card .script{font-size:2.2rem}
+
+/* Timeline */
+.timeline{max-width:760px;margin:auto;position:relative}
+.timeline:before{
+  content:"";position:absolute;left:50%;top:0;bottom:0;
+  width:2px;background:linear-gradient(transparent,var(--rose),transparent);
+}
+.timeline-item{width:50%;padding:15px 35px;position:relative}
+.timeline-item:nth-child(odd){text-align:right}
+.timeline-item:nth-child(even){margin-left:50%}
+.timeline-dot{
+  position:absolute;top:27px;width:14px;height:14px;
+  background:var(--rose);border:3px solid white;
+  border-radius:50%;box-shadow:0 0 0 3px var(--blush);
+}
+.timeline-item:nth-child(odd) .timeline-dot{right:-7px}
+.timeline-item:nth-child(even) .timeline-dot{left:-7px}
+.timeline-card{
+  background:white;border-radius:15px;padding:22px;
+  box-shadow:var(--shadow);border:1px solid var(--light);
+}
+.timeline-card h3{font-size:1.5rem;margin-bottom:7px}
+.timeline-card p{font-size:.87rem;color:var(--muted)}
+.timeline-date{
+  color:var(--rose);font-size:.72rem;
+  letter-spacing:2px;text-transform:uppercase;
+}
+
+/* Gallery */
+.gallery-intro{text-align:center;color:var(--muted);margin:-20px auto 30px}
+.gallery{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:32px;padding:10px;
+}
+.polaroid{
+  background:white;padding:13px 13px 22px;
+  box-shadow:0 8px 22px rgba(74,59,64,.12);
+  text-align:center;position:relative;
+  transition:transform .35s;cursor:pointer;
+}
+.polaroid:nth-child(odd){transform:rotate(-2deg)}
+.polaroid:nth-child(even){transform:rotate(2deg)}
+.polaroid:hover{transform:rotate(0) scale(1.035);z-index:3}
+.polaroid:before{
+  content:"";position:absolute;top:-10px;left:50%;
+  transform:translateX(-50%);width:75px;height:21px;
+  background:rgba(248,200,220,.65);z-index:2;
+}
+.polaroid img{
+  width:100%;aspect-ratio:4/5;object-fit:cover;
+  object-position:center;border-radius:2px;
+  background:var(--light);display:block;
+}
+.polaroid-caption{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;margin-top:12px;
+}
+.tap-hint{font-size:.7rem;color:var(--rose)}
+.secret-note{
+  display:none;border-top:1px dashed var(--blush);
+  padding-top:10px;margin-top:10px;
+  font-size:.82rem;color:var(--deep);
+}
+.polaroid.unlocked .secret-note{display:block}
+
+/* Secret messages */
+.message-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+}
+.message-card{
+  background:white;border:1px solid var(--light);
+  border-radius:17px;padding:25px;text-align:center;
+  box-shadow:var(--shadow);cursor:pointer;
+  transition:.3s;
+}
+.message-card:hover{transform:translateY(-5px)}
+.message-icon{font-size:2rem;margin-bottom:10px}
+.message-card h3{font-size:1.4rem;margin-bottom:8px}
+.message-card p{display:none;color:var(--muted);font-size:.85rem}
+.message-card.open p{display:block;animation:fade .5s}
+.message-card .small{font-size:.7rem;color:var(--rose)}
+
+/* Video and music */
+.media-card{
+  max-width:750px;margin:auto;background:white;
+  padding:20px;border-radius:20px;box-shadow:var(--shadow);
+  text-align:center;
+}
+video{width:100%;border-radius:12px;background:#f8e8ee}
+.media-caption{color:var(--muted);font-size:.85rem;margin-top:12px}
+.music-card{
+  max-width:550px;margin:25px auto 0;background:var(--light);
+  border-radius:18px;padding:22px;text-align:center;
+}
+.music-card p{font-family:'Cormorant Garamond',serif;font-size:1.3rem}
+.music-card audio{width:100%;margin-top:12px}
+
+/* Letter */
+.letter-area{text-align:center}
+.envelope{
+  width:min(320px,85vw);height:205px;margin:35px auto;
+  background:#f4c7d6;position:relative;cursor:pointer;
+  border-radius:5px;box-shadow:var(--shadow);
+  display:flex;align-items:center;justify-content:center;
+  transition:.3s;
+}
+.envelope:before{
+  content:"";position:absolute;top:0;left:0;
+  border-left:160px solid transparent;
+  border-right:160px solid transparent;
+  border-top:115px solid #e9a9bf;
+  transform-origin:top;transition:.5s;z-index:2;
+}
+.envelope.open:before{transform:rotateX(180deg);opacity:.2}
+.envelope-label{
+  position:relative;z-index:3;color:white;
+  font-family:'Great Vibes',cursive;font-size:2.2rem;
+}
+.envelope-hint{color:var(--rose);font-size:.8rem}
+.letter{
+  display:none;max-width:720px;margin:25px auto;
+  background:#fffdfb;padding:35px 28px;
+  border:1px solid #f4dce4;box-shadow:var(--shadow);
+  text-align:left;white-space:normal;
+}
+.letter.show{display:block;animation:fade .8s}
+.letter h3{font-size:2rem;margin-bottom:18px}
+.letter p{margin:0 0 15px;color:#66545b;font-size:.9rem}
+.signature{font-family:'Great Vibes',cursive;color:var(--deep);font-size:2rem}
+
+/* Ending */
+.final-section{
+  text-align:center;background:linear-gradient(140deg,#fff0f4,#fff);
+  padding:80px 20px;margin-top:30px;
+}
+.final-section h2{font-size:clamp(2.5rem,7vw,4rem)}
+.final-section p{max-width:550px;margin:15px auto;color:var(--muted)}
+.final-heart{font-size:2.5rem;margin-top:20px}
+footer{text-align:center;padding:25px;color:#ad8d99;font-size:.75rem}
+
+@media(max-width:650px){
+  .top-controls{top:10px;right:10px}
+  .glass-btn{padding:7px 10px;font-size:.72rem}
+  .timeline:before{left:10px}
+  .timeline-item,.timeline-item:nth-child(even){
+    width:100%;margin-left:0;padding:12px 10px 12px 35px;text-align:left;
+  }
+  .timeline-item:nth-child(odd) .timeline-dot,
+  .timeline-item:nth-child(even) .timeline-dot{left:3px;right:auto}
+  section{padding:60px 17px}
+  .intro-card{padding:25px 19px}
+  .letter{padding:25px 20px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="floating-bg"></div>
+
+<div class="top-controls">
+  <button class="glass-btn" onclick="toggleLanguage()" id="languageButton">EN</button>
+  <button class="glass-btn" onclick="document.getElementById('music').scrollIntoView({behavior:'smooth'})">♫ Music</button>
+</div>
+
+<!-- PAGE D'ACCUEIL -->
+<div id="welcome">
+  <div class="welcome-content">
+    <div class="welcome-label" data-fr="Un petit monde rien qu'à nous" data-en="A little world of our own">Un petit monde rien qu'à nous</div>
+    <h1 class="welcome-title script">One and Only</h1>
+    <h2 class="welcome-subtitle">Brodeur ♡</h2>
+    <p class="welcome-desc"
+       data-fr="Il y a des personnes qui rendent la vie plus belle simplement en en faisant partie. Cette petite page est pour toi."
+       data-en="Some people make life more beautiful simply by being part of it. This little page is for you.">
+       Il y a des personnes qui rendent la vie plus belle simplement en en faisant partie. Cette petite page est pour toi.
+    </p>
+    <button class="primary-btn" onclick="openStory()"
+      data-fr="Découvrir notre petit monde ♡"
+      data-en="Open our little world ♡">Découvrir notre petit monde ♡</button>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- INTRODUCTION -->
+<section>
+  <div class="section-heading reveal">
+    <h2 class="script">A Little World of Us</h2>
+    <div class="divider"></div>
+    <p data-fr="À toi, ma seule et unique Brodeur." data-en="To you, my one and only Brodeur.">À toi, ma seule et unique Brodeur.</p>
+  </div>
+
+  <div class="intro-card reveal">
+    <div class="script">My Brodeur ♡</div>
+    <p data-fr="Certaines amitiés ont quelque chose de particulier. Elles ne se résument pas aux moments passés ensemble, mais à tout ce que ces moments finissent par représenter."
+       data-en="Some friendships have something special about them. They are not just about the moments spent together, but everything those moments come to mean.">
+       Certaines amitiés ont quelque chose de particulier. Elles ne se résument pas aux moments passés ensemble, mais à tout ce que ces moments finissent par représenter.
+    </p>
+    <p data-fr="Et notre amitié mérite son petit coin à elle, quelque part où les souvenirs peuvent rester."
+       data-en="And our friendship deserves its own little corner, somewhere our memories can stay.">
+       Et notre amitié mérite son petit coin à elle, quelque part où les souvenirs peuvent rester.
+    </p>
+  </div>
+</section>
+
+<!-- HISTOIRE -->
+<section>
+  <div class="section-heading reveal">
+    <h2 data-fr="Le début de notre histoire" data-en="How it all began">Le début de notre histoire</h2>
+    <div class="divider"></div>
+    <p data-fr="Chaque belle amitié a son histoire." data-en="Every beautiful friendship has a story.">Chaque belle amitié a son histoire.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <span class="timeline-dot"></span>
+      <div class="timeline-card">
+        <span class="timeline-date" data-fr="Le commencement" data-en="The beginning">Le commencement</span>
+        <h3 data-fr="Deux chemins qui se croisent" data-en="Two paths crossing">Deux chemins qui se croisent</h3>
+        <p data-fr="Je ne savais pas encore quelle place tu allais prendre dans ma vie. Et pourtant, notre histoire commençait déjà."
+           data-en="I didn't yet know the place you would have in my life. And yet, our story was already beginning.">
+           Je ne savais pas encore quelle place tu allais prendre dans ma vie. Et pourtant, notre histoire commençait déjà.
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <span class="timeline-dot"></span>
+      <div class="timeline-card">
+        <span class="timeline-date" data-fr="Petit à petit" data-en="Little by little">Petit à petit</span>
+        <h3 data-fr="Une amitié qui grandit" data-en="A friendship growing">Une amitié qui grandit</h3>
+        <p data-fr="Les discussions, les rires et ces petits moments qui rendent une relation unique."
+           data-en="Conversations, laughter and those little moments that make a relationship unique.">
+           Les discussions, les rires et ces petits moments qui rendent une relation unique.
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <span class="timeline-dot"></span>
+      <div class="timeline-card">
+        <span class="timeline-date" data-fr="Aujourd'hui" data-en="Today">Aujourd'hui</span>
+        <h3 data-fr="Ma Brodeur, ma personne" data-en="My Brodeur, my person">Ma Brodeur, ma personne</h3>
+        <p data-fr="Je suis reconnaissante pour ce que notre amitié est devenue et pour tous les beaux souvenirs qui nous attendent encore."
+           data-en="I am grateful for what our friendship has become and for all the beautiful memories still ahead of us.">
+           Je suis reconnaissante pour ce que notre amitié est devenue et pour tous les beaux souvenirs qui nous attendent encore.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section>
+  <div class="section-heading reveal">
+    <h2 data-fr="Nos petits souvenirs" data-en="Our little memories">Nos petits souvenirs</h2>
+    <div class="divider"></div>
+    <p data-fr="Des images, des instants et des souvenirs à garder précieusement."
+       data-en="Pictures, moments and memories to keep close.">
+       Des images, des instants et des souvenirs à garder précieusement.
+    </p>
+  </div>
+
+  <p class="gallery-intro" data-fr="Appuie sur une photo pour découvrir son petit message ♡"
+     data-en="Tap a picture to discover its little message ♡">
+     Appuie sur une photo pour découvrir son petit message ♡
+  </p>
+
+  <div class="gallery">
+
+    <div class="polaroid" onclick="this.classList.toggle('unlocked')">
+      <img src="photo1.jpg" alt="Souvenir 1">
+      <div class="polaroid-caption">A moment to keep ♡</div>
+      <span class="tap-hint">Tap to reveal</span>
+      <p class="secret-note">Un souvenir précieux parmi tant d'autres. ♡</p>
+    </div>
+
+    <div class="polaroid" onclick="this.classList.toggle('unlocked')">
+      <img src="photo2.jpg" alt="Souvenir 2">
+      <div class="polaroid-caption">My favorite memories</div>
+      <span class="tap-hint">Tap to reveal</span>
+      <p class="secret-note">Ces petits instants qui me font sourire. ♡</p>
+    </div>
+
+    <div class="polaroid" onclick="this.classList.toggle('unlocked')">
+      <img src="photo3.jpg" alt="Souvenir 3">
+      <div class="polaroid-caption">Just us</div>
+      <span class="tap-hint">Tap to reveal</span>
+      <p class="secret-note">Parce que notre amitié est unique. ♡</p>
+    </div>
+
+    <div class="polaroid" onclick="this.classList.toggle('unlocked')">
+      <img src="photo4.jpg" alt="Souvenir 4">
+      <div class="polaroid-caption">Sweet moments</div>
+      <span class="tap-hint">Tap to reveal</span>
+      <p class="secret-note">Un petit morceau de bonheur à conserver.</p>
+    </div>
+
+    <div class="polaroid" onclick="this.classList.toggle('unlocked')">
+      <img src="photo5.jpg" alt="Souvenir 5">
+      <div class="polaroid-caption">Together ♡</div>
+      <span class="tap-hint">Tap to reveal</span>
+      <p class="secret-note">Je suis heureuse de partager ces moments avec toi.</p>
+    </div>
+
+    <div class="polaroid" onclick="this.classList.toggle('unlocked')">
+      <img src="photo6.jpg" alt="Souvenir 6">
+      <div class="polaroid-caption">A little happiness</div>
+      <span class="tap-hint">Tap to reveal</span>
+      <p class="secret-note">Les souvenirs que je garde dans mon cœur.</p>
+    </div>
+
+    <div class="polaroid" onclick="this.classList.toggle('unlocked')">
+      <img src="photo7.jpg" alt="Souvenir 7">
+      <div class="polaroid-caption">Our moments</div>
+      <span class="tap-hint">Tap to reveal</span>
+      <p class="secret-note">Il y a des moments qu'on n'oublie pas.</p>
+    </div>
+
+    <div class="polaroid" onclick="this.classList.toggle('unlocked')">
+      <img src="photo8.jpg" alt="Souvenir 8">
+      <div class="polaroid-caption">Beautiful memories</div>
+      <span class="tap-hint">Tap to reveal</span>
+      <p class="secret-note">Merci pour ces souvenirs. ♡</p>
+    </div>
+
+    <div class="polaroid" onclick="this.classList.toggle('unlocked')">
+      <img src="photo9.jpg" alt="Souvenir 9">
+      <div class="polaroid-caption">Little treasures</div>
+      <span class="tap-hint">Tap to reveal</span>
+      <p class="secret-note">Certains moments valent tellement.</p>
+    </div>
+
+    <div class="polaroid" onclick="this.classList.toggle('unlocked')">
+      <img src="photo10.jpg" alt="Souvenir 10">
+      <div class="polaroid-caption">Always special</div>
+      <span class="tap-hint">Tap to reveal</span>
+      <p class="secret-note">Tu as une place bien à toi dans ma vie.</p>
+    </div>
+
+    <div class="polaroid" onclick="this.classList.toggle('unlocked')">
+      <img src="photo11.jpg" alt="Souvenir 11">
+      <div class="polaroid-caption">A day to remember</div>
+      <span class="tap-hint">Tap to reveal</span>
+      <p class="secret-note">Un souvenir que je ne veux pas oublier.</p>
+    </div>
+
+    <div class="polaroid" onclick="this.classList.toggle('unlocked')">
+      <img src="photo12.jpg" alt="Souvenir 12">
+      <div class="polaroid-caption">My Brodeur ♡</div>
+      <span class="tap-hint">Tap to reveal</span>
+      <p class="secret-note">Ma seule et unique Brodeur.</p>
+    </div>
+
+    <div class="polaroid" onclick="this.classList.toggle('unlocked')">
+      <img src="photo13.jpg" alt="Souvenir 13">
+      <div class="polaroid-caption">A lovely memory</div>
+      <span class="tap-hint">Tap to reveal</span>
+      <p class="secret-note">Un instant, une image, beaucoup d'affection.</p>
+    </div>
+
+    <div class="polaroid" onclick="this.classList.toggle('unlocked')">
+      <img src="photo14.jpg" alt="Souvenir 14">
+      <div class="polaroid-caption">Forever in my heart</div>
+      <span class="tap-hint">Tap to reveal</span>
+      <p class="secret-note">Je suis reconnaissante pour notre amitié.</p>
+    </div>
+
+    <div class="polaroid" onclick="this.classList.toggle('unlocked')">
+      <img src="photo15.jpg" alt="Souvenir 15">
+      <div class="polaroid-caption">The little things</div>
+      <span class="tap-hint">Tap to reveal</span>
+      <p class="secret-note">Ce sont parfois les petites choses qui comptent le plus.</p>
+    </div>
+
+    <div class="polaroid" onclick="this.classList.toggle('unlocked')">
+      <img src="photo16.jpg" alt="Souvenir 16">
+      <div class="polaroid-caption">A special bond</div>
+      <span class="tap-hint">Tap to reveal</span>
+      <p class="secret-note">Une amitié que je ne voudrais échanger contre aucune autre.</p>
+    </div>
+
+    <div class="polaroid" onclick="this.classList.toggle('unlocked')">
+      <img src="photo17.jpg" alt="Souvenir 17">
+      <div class="polaroid-caption">Us, always ♡</div>
+      <span class="tap-hint">Tap to reveal</span>
+      <p class="secret-note">Encore plein de beaux souvenirs à créer.</p>
+    </div>
+
+    <div class="polaroid" onclick="this.classList.toggle('unlocked')">
+      <img src="photo18.jpg" alt="Souvenir 18">
+      <div class="polaroid-caption">A piece of joy</div>
+      <span class="tap-hint">Tap to reveal</span>
+      <p class="secret-note">Merci d'être une personne aussi précieuse.</p>
+    </div>
+
+    <div class="polaroid" onclick="this.classList.toggle('unlocked')">
+      <img src="photo19.jpg" alt="Souvenir 19">
+      <div class="polaroid-caption">Our little world</div>
+      <span class="tap-hint">Tap to reveal</span>
+      <p class="secret-note">Un petit monde que j'aime beaucoup.</p>
+    </div>
+
+    <div class="polaroid" onclick="this.classList.toggle('unlocked')">
+      <img src="photo20.jpg" alt="Souvenir 20">
+      <div class="polaroid-caption">Precious moments</div>
+      <span class="tap-hint">Tap to reveal</span>
+      <p class="secret-note">Chaque souvenir a sa petite place.</p>
+    </div>
+
+    <div class="polaroid" onclick="this.classList.toggle('unlocked')">
+      <img src="photo21.jpg" alt="Souvenir 21">
+      <div class="polaroid-caption">With love ♡</div>
+      <span class="tap-hint">Tap to reveal</span>
+      <p class="secret-note">Avec beaucoup d'amour, ma Brodeur.</p>
+    </div>
+
+    <div class="polaroid" onclick="this.classList.toggle('unlocked')">
+      <img src="photo22.jpg" alt="Souvenir 22">
+      <div class="polaroid-caption">One and Only</div>
+      <span class="tap-hint">Tap to reveal</span>
+      <p class="secret-note">Toi, tout simplement. ♡</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- MESSAGES SECRETS -->
+<section>
+  <div class="section-heading reveal">
+    <h2 data-fr="Quelques mots pour toi" data-en="A few words for you">Quelques mots pour toi</h2>
+    <div class="divider"></div>
+    <p data-fr="Ouvre les petites cartes quand tu en as besoin."
+       data-en="Open these little cards whenever you need them.">
+       Ouvre les petites cartes quand tu en as besoin.
+    </p>
+  </div>
+
+  <div class="message-grid">
+    <div class="message-card reveal" onclick="this.classList.toggle('open')">
+      <div class="message-icon">♡</div>
+      <h3 data-fr="Quand tu doutes de toi" data-en="When you doubt yourself">Quand tu doutes de toi</h3>
+      <div class="small">Tap to open</div>
+      <p data-fr="N'oublie jamais que tu es précieuse. Ta valeur ne dépend pas d'une journée difficile, du regard des autres ou de tes erreurs. Tu as tellement de belles qualités."
+         data-en="Never forget how precious you are. Your worth does not depend on a difficult day, other people's opinions or your mistakes. You have so many beautiful qualities.">
+         N'oublie jamais que tu es précieuse. Ta valeur ne dépend pas d'une journée difficile, du regard des autres ou de tes erreurs. Tu as tellement de belles qualités.
+      </p>
+    </div>
+
+    <div class="message-card reveal" onclick="this.classList.toggle('open')">
+      <div class="message-icon">🌷</div>
+      <h3 data-fr="Quand ta journée est difficile" data-en="When your day is difficult">Quand ta journée est difficile</h3>
+      <div class="small">Tap to open</div>
+      <p data-fr="Respire un peu. Tu n'as pas besoin de tout porter en même temps. J'espère que demain sera plus doux et que tu trouveras de petites raisons de sourire."
+         data-en="Take a breath. You don't have to carry everything at once. I hope tomorrow feels gentler and that you find little reasons to smile.">
+         Respire un peu. Tu n'as pas besoin de tout porter en même temps. J'espère que demain sera plus doux et que tu trouveras de petites raisons de sourire.
+      </p>
+    </div>
+
+    <div class="message-card reveal" onclick="this.classList.toggle('open')">
+      <div class="message-icon">✨</div>
+      <h3 data-fr="Quand tu as besoin de sourire" data-en="When you need a smile">Quand tu as besoin de sourire</h3>
+      <div class="small">Tap to open</div>
+      <p data-fr="Rappelle-toi qu'il existe quelque part une personne qui est vraiment heureuse de t'avoir dans sa vie. Et cette personne, c'est moi."
+         data-en="Remember that somewhere there is someone who is truly happy to have you in their life. And that person is me.">
+         Rappelle-toi qu'il existe quelque part une personne qui est vraiment heureuse de t'avoir dans sa vie. Et cette personne, c'est moi.
+      </p>
+    </div>
+
+    <div class="message-card reveal" onclick="this.classList.toggle('open')">
+      <div class="message-icon">💌</div>
+      <h3 data-fr="Un dernier rappel" data-en="One last reminder">Un dernier rappel</h3>
+      <div class="small">Tap to open</div>
+      <p data-fr="Tu n'es pas une amie parmi tant d'autres. Tu es ma Brodeur, ma seule et unique. Et je suis reconnaissante pour notre amitié."
+         data-en="You are not just another friend. You are my Brodeur, my one and only. And I am grateful for our friendship.">
+         Tu n'es pas une amie parmi tant d'autres. Tu es ma Brodeur, ma seule et unique. Et je suis reconnaissante pour notre amitié.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section>
+  <div class="section-heading reveal">
+    <h2 data-fr="Notre petit film" data-en="Our little movie">Notre petit film</h2>
+    <div class="divider"></div>
+    <p data-fr="Parce que certains souvenirs méritent d'être revus."
+       data-en="Because some memories deserve to be watched again.">
+       Parce que certains souvenirs méritent d'être revus.
+    </p>
+  </div>
+
+  <div class="media-card reveal">
+    <video controls playsinline preload="metadata">
+      <source src="video.mp4" type="video/mp4">
+      Ton navigateur ne prend pas en charge cette vidéo.
+    </video>
+    <p class="media-caption" data-fr="Un petit film, beaucoup de souvenirs. ♡"
+       data-en="A little movie, so many memories. ♡">
+       Un petit film, beaucoup de souvenirs. ♡
+    </p>
+  </div>
+</section>
+
+<!-- MUSIQUE -->
+<section id="music">
+  <div class="section-heading reveal">
+    <h2 data-fr="Une petite mélodie" data-en="A little melody">Une petite mélodie</h2>
+    <div class="divider"></div>
+    <p data-fr="À écouter pendant que tu explores ce petit monde."
+       data-en="To listen to while exploring this little world.">
+       À écouter pendant que tu explores ce petit monde.
+    </p>
+  </div>
+
+  <div class="music-card reveal">
+    <div class="script" style="font-size:2.5rem">A song for you ♡</div>
+    <p data-fr="Notre petite bande-son" data-en="Our little soundtrack">Notre petite bande-son</p>
+    <audio controls preload="none">
+      <source src="music.mp3" type="audio/mpeg">
+      Ton navigateur ne prend pas en charge l'audio.
+    </audio>
+    <div class="media-caption" data-fr="Appuie sur lecture quand tu es prête."
+         data-en="Press play whenever you're ready.">
+      Appuie sur lecture quand tu es prête.
+    </div>
+  </div>
+</section>
+
+<!-- LETTRE -->
+<section>
+  <div class="section-heading reveal">
+    <h2 data-fr="Quelques mots du cœur" data-en="A letter from the heart">Quelques mots du cœur</h2>
+    <div class="divider"></div>
+    <p data-fr="J'ai quelque chose à te dire…" data-en="There is something I want to tell you…">J'ai quelque chose à te dire…</p>
+  </div>
+
+  <div class="letter-area reveal">
+    <div class="envelope" id="envelope" onclick="openLetter()">
+      <div class="envelope-label">For my Brodeur ♡</div>
+    </div>
+    <p class="envelope-hint" data-fr="Appuie sur l'enveloppe pour ouvrir ta lettre."
+       data-en="Tap the envelope to open your letter.">
+       Appuie sur l'enveloppe pour ouvrir ta lettre.
+    </p>
+
+    <div class="letter" id="letter">
+      <h3 class="script">À ma Brodeur, ma seule et unique, ♡</h3>
+
+      <p>Si quelqu'un m'avait dit que je trouverais une amitié aussi spéciale que la nôtre, je n'aurais probablement pas imaginé à quel point elle serait belle.</p>
+
+      <p>Et pourtant, nous voilà. À partager des moments, à rire, à discuter, à grandir et à créer des souvenirs que j'aimerais pouvoir garder pour toujours.</p>
+
+      <p>Je ne pense pas que tu réalises pleinement à quel point tu es précieuse pour moi. Tu n'es pas simplement une personne avec qui je passe du temps. Ta présence rend les journées ordinaires un peu plus belles.</p>
+
+      <p>Merci pour les petites choses, les grandes choses, les rires, les conversations, ta gentillesse et chaque moment que tu as partagé avec moi.</p>
+
+      <p>J'aime que notre amitié soit la nôtre. Je ne l'échangerais contre aucune autre et je ne voudrais remplacer ta place par celle de personne.</p>
+
+      <p>Je remercie Jéhovah d'avoir permis à nos chemins de se croiser. Certains cadeaux sont si précieux que les mots peinent à exprimer toute notre reconnaissance. Tu es l'un de ces cadeaux.</p>
+
+      <p>Et s'il y a une chose que j'espère que tu n'oublieras jamais, c'est à quel point tu comptes pour moi. Peu importe ce que la vie nous réserve, j'espère que nous continuerons à créer de beaux souvenirs, à partager des rires et à être présentes l'une pour l'autre.</p>
+
+      <p>Tu es ma Brodeur. Ma seule et unique. Et je serai toujours reconnaissante que ce soit toi.</p>
+
+      <p class="signature">Avec énormément d'amour,<br>Ta girl, toujours. ♡</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<div class="final-section">
+  <h2 class="script">One and Only Brodeur</h2>
+  <div class="divider"></div>
+  <p data-fr="Si tu devais ne retenir qu'une seule chose de ce petit monde, j'aimerais que ce soit celle-ci : tu comptes énormément pour moi. Merci d'être toi."
+     data-en="If you remember just one thing from this little world, I hope it is this: you mean so much to me. Thank you for being you.">
+     Si tu devais ne retenir qu'une seule chose de ce petit monde, j'aimerais que ce soit celle-ci : tu comptes énormément pour moi. Merci d'être toi.
+  </p>
+  <div class="final-heart">♡ ♡ ♡</div>
+  <p class="script" style="font-size:2rem">Your girl, always.</p>
+</div>
+
+</main>
+
+<footer>Made with love, for my One and Only Brodeur ♡</footer>
+
+<script>
+/* Cœurs flottants */
+const floatingBg=document.getElementById("floating-bg");
+const symbols=["♡","♥","✧","✦"];
+
+for(let i=0;i<22;i++){
+  const item=document.createElement("span");
+  item.className="float";
+  item.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  item.style.left=Math.random()*100+"%";
+  item.style.animationDuration=(9+Math.random()*12)+"s";
+  item.style.animationDelay=(Math.random()*12)+"s";
+  item.style.fontSize=(12+Math.random()*20)+"px";
+  floatingBg.appendChild(item);
+}
+
+/* Ouverture du site */
+function openStory(){
+  document.getElementById("welcome").style.display="none";
+  const main=document.getElementById("main");
+  main.classList.add("visible");
+  window.scrollTo({top:0,behavior:"smooth"});
+  revealObserver.observe(document.body);
+}
+
+/* Apparition au défilement */
+const revealObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
+
+/* Ouverture de la lettre */
+function openLetter(){
+  document.getElementById("envelope").classList.toggle("open");
+  document.getElementById("letter").classList.toggle("show");
+}
+
+/* Changement de langue */
+let currentLanguage="fr";
+
+function toggleLanguage(){
+  currentLanguage=currentLanguage==="fr"?"en":"fr";
+
+  document.querySelectorAll("[data-fr][data-en]").forEach(el=>{
+    el.textContent=el.getAttribute("data-"+currentLanguage);
+  });
+
+  document.getElementById("languageButton").textContent=
+    currentLanguage==="fr"?"EN":"FR";
+
+  document.documentElement.lang=currentLanguage;
+}
+</script>
+
+</body>
+</html>
+
