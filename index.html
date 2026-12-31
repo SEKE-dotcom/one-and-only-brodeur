@@ -14,12 +14,11 @@ index.html
 
 <style>
 :root {
-  --pink: #d98fa5;
-  --dark-pink: #a95773;
-  --light-pink: #fff0f4;
   --cream: #fffaf7;
-  --brown: #66504f;
-  --gold: #c7a36b;
+  --pink: #f8dce5;
+  --rose: #c77d91;
+  --dark: #543b45;
+  --light: #fff0f4;
 }
 
 * {
@@ -34,418 +33,272 @@ html {
 
 body {
   background: var(--cream);
-  color: var(--brown);
+  color: var(--dark);
   font-family: 'Montserrat', sans-serif;
   overflow-x: hidden;
 }
 
 button {
   font-family: inherit;
-}
-
-section {
-  padding: 85px 7%;
-  text-align: center;
-}
-
-h1, h2, h3 {
-  font-family: 'Cormorant Garamond', serif;
-}
-
-.script {
-  font-family: 'Great Vibes', cursive;
-  color: var(--dark-pink);
-}
-
-.section-title {
-  font-size: clamp(2.2rem, 6vw, 3.5rem);
-  color: var(--dark-pink);
-  margin-bottom: 15px;
-}
-
-.section-subtitle {
-  font-size: 0.9rem;
-  line-height: 1.8;
-  max-width: 650px;
-  margin: 0 auto 35px;
-}
-
-.language-button {
-  position: fixed;
-  top: 15px;
-  right: 15px;
-  z-index: 1000;
-  border: 1px solid #e7bdca;
-  background: rgba(255,250,247,.95);
-  color: var(--dark-pink);
-  padding: 10px 17px;
-  border-radius: 30px;
   cursor: pointer;
-  box-shadow: 0 3px 15px #00000010;
 }
 
-.welcome {
+.hero {
   min-height: 100vh;
-  background: linear-gradient(135deg, #fff0f4, #fffaf7 55%, #f8e2e8);
+  padding: 35px 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 30px;
+  text-align: center;
+  background: linear-gradient(145deg, #fff8f5, #f9e1e8, #fff1f3);
   position: relative;
-  overflow: hidden;
 }
 
-.welcome::before,
-.welcome::after {
-  content: "♡";
-  position: absolute;
-  color: #e8b9c7;
-  font-size: 150px;
-  opacity: .25;
-}
-
-.welcome::before {
-  top: 8%;
-  left: 5%;
-}
-
-.welcome::after {
-  bottom: 5%;
-  right: 5%;
-}
-
-.welcome-small {
-  letter-spacing: 5px;
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
   text-transform: uppercase;
-  font-size: 0.7rem;
-  color: var(--dark-pink);
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 12vw, 85px);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.hero h1 span {
+  display: block;
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.15em;
+  color: var(--rose);
+  margin-top: 12px;
+}
+
+.hero p {
+  max-width: 500px;
+  font-size: 13px;
+  line-height: 2;
+  margin: 25px auto;
+}
+
+.heart {
+  color: var(--rose);
+  font-size: 25px;
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.25); }
+}
+
+.scroll {
+  margin-top: 40px;
+  color: var(--rose);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.language {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  border: 1px solid var(--rose);
+  background: transparent;
+  color: var(--dark);
+  border-radius: 25px;
+  padding: 9px 15px;
+  font-size: 11px;
+}
+
+section {
+  padding: 75px 20px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-title small {
+  color: var(--rose);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.section-title h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 8vw, 48px);
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+.intro {
+  max-width: 700px;
+  margin: auto;
+  text-align: center;
+  line-height: 2;
+  font-size: 14px;
+}
+
+.gallery-section {
+  background: #fff3f5;
+}
+
+.gallery {
+  max-width: 1050px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px;
+}
+
+.photo {
+  background: white;
+  padding: 9px 9px 18px;
+  box-shadow: 0 5px 20px #9e68731a;
+  transform: rotate(var(--rotation));
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.photo:hover {
+  transform: rotate(0deg) scale(1.03);
+  box-shadow: 0 10px 25px #9e687333;
+}
+
+.photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+  background: #f4dfe5;
+}
+
+.photo p {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  padding-top: 10px;
+}
+
+.messages {
+  max-width: 750px;
+  margin: auto;
+  display: grid;
+  gap: 18px;
+}
+
+.message {
+  background: white;
+  border: 1px solid #f2dce3;
+  padding: 25px;
+  text-align: center;
+  border-radius: 4px;
+  box-shadow: 0 5px 20px #9e687310;
+}
+
+.message p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  line-height: 1.6;
+}
+
+.message span {
+  display: block;
+  color: var(--rose);
+  margin-top: 12px;
+  font-size: 19px;
+}
+
+.letter-section {
+  background: linear-gradient(145deg, #f9e5eb, #fff7f4);
+  text-align: center;
+}
+
+.letter-card {
+  max-width: 650px;
+  margin: auto;
+  padding: 35px 25px;
+  background: #fffdfb;
+  box-shadow: 0 10px 35px #8e53621a;
+  border: 1px solid #f0d9df;
+}
+
+.letter-card h3 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 38px;
+  color: var(--rose);
   margin-bottom: 20px;
 }
 
-.welcome h1 {
-  font-size: clamp(4rem, 13vw, 7rem);
-  font-weight: 500;
-  line-height: 1;
-  color: var(--dark-pink);
+.letter-content {
+  text-align: left;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  line-height: 1.8;
 }
 
-.welcome h2 {
+.letter-content p {
+  margin-bottom: 16px;
+}
+
+.letter-signature {
+  text-align: right;
   font-family: 'Great Vibes', cursive;
-  font-size: clamp(3rem, 10vw, 5rem);
-  color: var(--pink);
-  margin-top: 8px;
+  font-size: 30px;
+  color: var(--rose);
+  margin-top: 25px;
 }
 
-.welcome-message {
-  max-width: 500px;
-  line-height: 1.9;
-  margin: 25px auto;
-  font-size: 0.95rem;
+footer {
+  padding: 45px 20px;
+  text-align: center;
+  background: #fffaf7;
 }
 
-.main-button {
-  display: inline-block;
-  background: var(--dark-pink);
-  color: white;
-  text-decoration: none;
-  border: none;
-  padding: 15px 30px;
-  border-radius: 35px;
-  cursor: pointer;
-  transition: .3s;
-  letter-spacing: 1px;
-  font-size: .8rem;
+footer p {
+  font-family: 'Great Vibes', cursive;
+  color: var(--rose);
+  font-size: 30px;
 }
 
-.main-button:hover {
-  background: #87445d;
-  transform: translateY(-3px);
+footer small {
+  display: block;
+  margin-top: 15px;
+  font-size: 10px;
+  letter-spacing: 2px;
 }
 
 .floating-heart {
   position: fixed;
-  bottom: -30px;
-  color: #d98fa5;
+  bottom: -20px;
+  color: #d58da1;
   pointer-events: none;
-  z-index: 999;
-  animation: floatUp linear forwards;
-  opacity: .65;
+  animation: floatUp 6s linear forwards;
+  z-index: 5;
 }
 
 @keyframes floatUp {
   to {
-    transform: translateY(-110vh) rotate(360deg);
+    transform: translateY(-110vh) rotate(30deg);
     opacity: 0;
   }
 }
 
-.intro {
-  background: white;
-}
-
-.intro-card {
-  max-width: 800px;
-  margin: auto;
-  padding: 45px 30px;
-  background: var(--light-pink);
-  border-radius: 18px;
-  border: 1px solid #f1d8e0;
-  line-height: 2;
-  font-size: .95rem;
-}
-
-.intro-card .script {
-  font-size: 2.8rem;
-  margin-bottom: 15px;
-}
-
-.timeline {
-  background: #fff6f7;
-}
-
-.timeline-container {
-  max-width: 750px;
-  margin: 40px auto 0;
-  text-align: left;
-}
-
-.timeline-item {
-  border-left: 2px solid #d99caf;
-  padding: 0 0 35px 28px;
-  position: relative;
-}
-
-.timeline-item::before {
-  content: "♡";
-  position: absolute;
-  left: -12px;
-  top: 0;
-  background: #fff6f7;
-  color: var(--dark-pink);
-  font-size: 22px;
-}
-
-.timeline-item h3 {
-  font-size: 1.6rem;
-  color: var(--dark-pink);
-  margin-bottom: 8px;
-}
-
-.timeline-item p {
-  line-height: 1.8;
-  font-size: .9rem;
-}
-
-.gallery {
-  background: white;
-}
-
-.photo-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 25px;
-  max-width: 1100px;
-  margin: 40px auto 0;
-}
-
-.photo-card {
-  background: white;
-  padding: 12px 12px 25px;
-  box-shadow: 0 5px 20px #00000012;
-  transform: rotate(-1deg);
-  transition: .35s;
-  border: 1px solid #f0e5e5;
-}
-
-.photo-card:nth-child(even) {
-  transform: rotate(1.5deg);
-}
-
-.photo-card:hover {
-  transform: rotate(0) translateY(-7px);
-  box-shadow: 0 12px 25px #00000018;
-}
-
-.photo-card img {
-  display: block;
-  width: 100%;
-  height: 230px;
-  object-fit: cover;
-  background: #f8e8ed;
-}
-
-.photo-card p {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.25rem;
-  margin-top: 12px;
-  color: var(--dark-pink);
-}
-
-.messages {
-  background: #fff4f6;
-}
-
-.message-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-  max-width: 950px;
-  margin: 40px auto 0;
-}
-
-.message-card {
-  background: white;
-  padding: 30px 22px;
-  border-radius: 15px;
-  box-shadow: 0 5px 20px #00000008;
-  line-height: 1.9;
-}
-
-.message-card .heart {
-  color: var(--pink);
-  font-size: 1.8rem;
-  margin-bottom: 10px;
-}
-
-.message-card p {
-  font-size: .88rem;
-}
-
-.video-section {
-  background: white;
-}
-
-.video-frame {
-  max-width: 800px;
-  margin: 35px auto 0;
-  padding: 12px;
-  background: #f8e6eb;
-  border-radius: 18px;
-  box-shadow: 0 8px 25px #00000010;
-}
-
-.video-frame video {
-  width: 100%;
-  display: block;
-  border-radius: 10px;
-  background: #241b1d;
-  max-height: 550px;
-}
-
-.letter-section {
-  background: linear-gradient(135deg, #fff0f4, #fffaf7);
-}
-
-.envelope {
-  max-width: 750px;
-  margin: 35px auto 0;
-  padding: 40px 30px;
-  background: white;
-  border: 1px solid #efd2dc;
-  border-radius: 15px;
-  box-shadow: 0 8px 25px #0000000c;
-}
-
-.letter-content {
-  display: none;
-  text-align: left;
-  line-height: 2;
-  margin-top: 30px;
-  font-size: .93rem;
-  white-space: pre-line;
-}
-
-.letter-content.open {
-  display: block;
-  animation: appear .8s ease;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+@media (min-width: 650px) {
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
   }
 }
 
-.letter-signature {
-  font-family: 'Great Vibes', cursive;
-  color: var(--dark-pink);
-  font-size: 2.4rem;
-  text-align: right;
-  margin-top: 25px;
-}
-
-.closing {
-  background: #a95773;
-  color: white;
-  padding: 75px 20px;
-}
-
-.closing h2 {
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(3rem, 10vw, 5rem);
-  font-weight: 400;
-}
-
-.closing p {
-  max-width: 600px;
-  margin: 20px auto 0;
-  line-height: 1.9;
-  font-size: .9rem;
-}
-
-footer {
-  background: #87445d;
-  color: #fceaf0;
-  text-align: center;
-  padding: 20px;
-  font-size: .75rem;
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(25px);
-  transition: opacity .8s ease, transform .8s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (max-width: 600px) {
-  section {
-    padding: 65px 6%;
-  }
-
-  .photo-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
-  }
-
-  .photo-card {
-    padding: 7px 7px 15px;
-  }
-
-  .photo-card img {
-    height: 165px;
-  }
-
-  .photo-card p {
-    font-size: 1.05rem;
-  }
-
-  .intro-card {
-    padding: 30px 20px;
-  }
-
-  .envelope {
-    padding: 30px 20px;
+@media (min-width: 950px) {
+  .gallery {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 </style>
@@ -453,344 +306,284 @@ footer {
 
 <body>
 
-<button class="language-button" onclick="toggleLanguage()" id="languageButton">
-  English
-</button>
+<header class="hero">
+  <button class="language" onclick="toggleLanguage()">FR / EN</button>
 
-<header class="welcome" id="home">
-  <p class="welcome-small" data-fr="Une amitié précieuse" data-en="A precious friendship">
-    Une amitié précieuse
+  <div class="eyebrow" id="eyebrow">Une amitié précieuse</div>
+
+  <h1>
+    One and Only
+    <span>Brodeur ♡</span>
+  </h1>
+
+  <p id="heroText">
+    Certaines personnes rendent la vie plus belle simplement
+    en en faisant partie. Tu es l'une de ces personnes.
   </p>
 
-  <h1>One and Only</h1>
-  <h2>Brodeur ♡</h2>
-
-  <p class="welcome-message"
-     data-fr="Certaines personnes rendent la vie plus belle simplement en en faisant partie. Ce petit espace est pour toi, pour nous et pour tous ces souvenirs qui comptent."
-     data-en="Some people make life more beautiful simply by being part of it. This little space is for you, for us, and for all the memories that matter.">
-    Certaines personnes rendent la vie plus belle simplement en en faisant partie. Ce petit espace est pour toi, pour nous et pour tous ces souvenirs qui comptent.
-  </p>
-
-  <a href="#intro" class="main-button"
-     data-fr="Découvrir notre histoire ♡"
-     data-en="Discover our story ♡">
-    Découvrir notre histoire ♡
-  </a>
+  <div class="heart">♡</div>
+  <div class="scroll" id="scrollText">Fais défiler pour découvrir ↓</div>
 </header>
 
-<section class="intro reveal" id="intro">
-  <h2 class="section-title">A little story</h2>
+<section>
+  <div class="section-title">
+    <small id="introSmall">Une petite pensée</small>
+    <h2 id="introTitle">À ma Brodeur</h2>
+  </div>
 
-  <div class="intro-card">
-    <p class="script" data-fr="À ma Brodeur..." data-en="To my Brodeur...">
-      À ma Brodeur...
-    </p>
+  <p class="intro" id="introText">
+    Il y a des rencontres qui deviennent des souvenirs,
+    et des souvenirs qui prennent une place particulière
+    dans le cœur. Cette petite page est une façon de célébrer
+    tous ces moments que nous partageons et cette belle amitié.
+  </p>
+</section>
 
-    <p data-fr="Il y a des rencontres qui deviennent des cadeaux. Des personnes qui arrivent dans notre vie et qui, sans même s'en rendre compte, y laissent une empreinte particulière. Notre amitié est l'une de ces belles choses que je ne veux jamais considérer comme acquises."
-       data-en="Some encounters become gifts. Some people come into our lives and, without even realizing it, leave a special mark. Our friendship is one of those beautiful things I never want to take for granted.">
-      Il y a des rencontres qui deviennent des cadeaux. Des personnes qui arrivent dans notre vie et qui, sans même s'en rendre compte, y laissent une empreinte particulière. Notre amitié est l'une de ces belles choses que je ne veux jamais considérer comme acquises.
-    </p>
+<section class="gallery-section">
+  <div class="section-title">
+    <small id="gallerySmall">Nos petits souvenirs</small>
+    <h2 id="galleryTitle">Une collection de nous ♡</h2>
+  </div>
 
-    <br>
+  <div class="gallery">
 
-    <p data-fr="Ce site est une petite façon de te rappeler combien tu comptes et combien je suis reconnaissante pour tous les moments que nous partageons."
-       data-en="This website is a little way of reminding you how much you matter and how grateful I am for all the moments we share.">
-      Ce site est une petite façon de te rappeler combien tu comptes et combien je suis reconnaissante pour tous les moments que nous partageons.
-    </p>
+    <div class="photo" style="--rotation:-2deg">
+      <img src="photo1.jpg.png" alt="Souvenir 1">
+      <p>Un joli souvenir ♡</p>
+    </div>
+
+    <div class="photo" style="--rotation:2deg">
+      <img src="photo2.jpg.png" alt="Souvenir 2">
+      <p>Nous deux ♡</p>
+    </div>
+
+    <div class="photo" style="--rotation:-1deg">
+      <img src="photo3.jpg.png" alt="Souvenir 3">
+      <p>Un moment précieux</p>
+    </div>
+
+    <div class="photo" style="--rotation:2deg">
+      <img src="photo4.jpg.png" alt="Souvenir 4">
+      <p>À garder longtemps</p>
+    </div>
+
+    <div class="photo" style="--rotation:1deg">
+      <img src="photo5.jpg.png" alt="Souvenir 5">
+      <p>Notre histoire ♡</p>
+    </div>
+
+    <div class="photo" style="--rotation:-2deg">
+      <img src="photo6.jpg .png" alt="Souvenir 6">
+      <p>Un instant à nous</p>
+    </div>
+
+    <div class="photo" style="--rotation:2deg">
+      <img src="photo7.jpg.png" alt="Souvenir 7">
+      <p>Des souvenirs heureux</p>
+    </div>
+
+    <div class="photo" style="--rotation:-1deg">
+      <img src="photo8.jpg.png" alt="Souvenir 8">
+      <p>Une belle complicité</p>
+    </div>
+
+    <div class="photo" style="--rotation:2deg">
+      <img src="photo9.jpg.png" alt="Souvenir 9">
+      <p>Encore nous ♡</p>
+    </div>
+
+    <div class="photo" style="--rotation:-2deg">
+      <img src="photo10.jpg .png" alt="Souvenir 10">
+      <p>Un souvenir de plus</p>
+    </div>
+
+    <div class="photo" style="--rotation:1deg">
+      <img src="photo11.jpg.png" alt="Souvenir 11">
+      <p>Ces petits moments</p>
+    </div>
+
+    <div class="photo" style="--rotation:-1deg">
+      <img src="photo12.jpg.png" alt="Souvenir 12">
+      <p>Précieux à mes yeux</p>
+    </div>
+
+    <div class="photo" style="--rotation:2deg">
+      <img src="photo13.jpg .png" alt="Souvenir 13">
+      <p>Une amitié à part</p>
+    </div>
+
+    <div class="photo" style="--rotation:-2deg">
+      <img src="photo14.jpg .png" alt="Souvenir 14">
+      <p>Un sourire de plus</p>
+    </div>
+
+    <div class="photo" style="--rotation:1deg">
+      <img src="photo15.jpg .png" alt="Souvenir 15">
+      <p>Nos beaux instants</p>
+    </div>
+
+    <div class="photo" style="--rotation:-1deg">
+      <img src="photo16.jpg .png" alt="Souvenir 16">
+      <p>Des moments uniques</p>
+    </div>
+
+    <div class="photo" style="--rotation:2deg">
+      <img src="photo17.jpg .png" alt="Souvenir 17">
+      <p>Encore un souvenir ♡</p>
+    </div>
+
+    <div class="photo" style="--rotation:-2deg">
+      <img src="photo18.jpg .png" alt="Souvenir 18">
+      <p>Avec toi, toujours</p>
+    </div>
+
+    <div class="photo" style="--rotation:1deg">
+      <img src="photo19.jpg.png" alt="Souvenir 19">
+      <p>Un moment précieux ♡</p>
+    </div>
+
+    <div class="photo" style="--rotation:-1deg">
+      <img src="photo20.jpg .png" alt="Souvenir 20">
+      <p>Notre complicité</p>
+    </div>
+
+    <div class="photo" style="--rotation:2deg">
+      <img src="photo21.jpg .png" alt="Souvenir 21">
+      <p>À ne jamais oublier</p>
+    </div>
+
+    <div class="photo" style="--rotation:-2deg">
+      <img src="photo22.jpg .jpeg" alt="Souvenir 22">
+      <p>One and Only ♡</p>
+    </div>
+
   </div>
 </section>
 
-<section class="timeline reveal">
-  <h2 class="section-title" data-fr="Notre petite histoire" data-en="Our little story">
-    Notre petite histoire
-  </h2>
+<section>
+  <div class="section-title">
+    <small id="messageSmall">Quelques mots pour toi</small>
+    <h2 id="messageTitle">Parce que tu comptes ♡</h2>
+  </div>
 
-  <p class="section-subtitle"
-     data-fr="Une amitié faite de petits moments, de souvenirs et de beaucoup d'affection."
-     data-en="A friendship made of little moments, memories, and lots of affection.">
-    Une amitié faite de petits moments, de souvenirs et de beaucoup d'affection.
-  </p>
-
-  <div class="timeline-container">
-    <div class="timeline-item">
-      <h3 data-fr="Le début ♡" data-en="The beginning ♡">Le début ♡</h3>
-      <p data-fr="Une rencontre, des échanges, puis petit à petit une belle complicité."
-         data-en="A meeting, conversations, and little by little, a beautiful bond.">
-        Une rencontre, des échanges, puis petit à petit une belle complicité.
-      </p>
+  <div class="messages">
+    <div class="message">
+      <p>Une belle amitié ne se mesure pas au nombre de moments passés ensemble, mais à la valeur qu'ils prennent dans nos cœurs.</p>
+      <span>♡</span>
     </div>
 
-    <div class="timeline-item">
-      <h3 data-fr="Les souvenirs" data-en="The memories">Les souvenirs</h3>
-      <p data-fr="Des moments simples qui deviennent précieux, des sourires et des instants que l'on garde dans son cœur."
-         data-en="Simple moments that become precious, smiles, and memories we keep in our hearts.">
-        Des moments simples qui deviennent précieux, des sourires et des instants que l'on garde dans son cœur.
-      </p>
+    <div class="message">
+      <p>Il y a des personnes qu'on rencontre, et d'autres qu'on remercie d'avoir rencontrées.</p>
+      <span>♡</span>
     </div>
 
-    <div class="timeline-item">
-      <h3 data-fr="Aujourd'hui et demain" data-en="Today and tomorrow">Aujourd'hui et demain</h3>
-      <p data-fr="Une amitié que j'espère voir grandir encore, avec de nouveaux souvenirs à créer."
-         data-en="A friendship I hope will keep growing, with many new memories to make.">
-        Une amitié que j'espère voir grandir encore, avec de nouveaux souvenirs à créer.
-      </p>
+    <div class="message">
+      <p>Et toi, tu fais partie de ces personnes que je suis heureuse d'avoir dans ma vie.</p>
+      <span>♡</span>
     </div>
   </div>
 </section>
 
-<section class="gallery reveal">
-  <h2 class="section-title" data-fr="Notre galerie de souvenirs" data-en="Our memory gallery">
-    Notre galerie de souvenirs
-  </h2>
-
-  <p class="section-subtitle"
-     data-fr="22 petits morceaux de notre histoire. Chaque photo a sa petite place."
-     data-en="22 little pieces of our story. Every picture has its own special place.">
-    22 petits morceaux de notre histoire. Chaque photo a sa petite place.
-  </p>
-
-  <div class="photo-grid">
-    <div class="photo-card"><img src="photo1.jpg.png" alt="Souvenir 1" loading="lazy"><p>Memory 01 ♡</p></div>
-    <div class="photo-card"><img src="photo2.jpg.png" alt="Souvenir 2" loading="lazy"><p>Memory 02 ♡</p></div>
-    <div class="photo-card"><img src="photo3.jpg.png" alt="Souvenir 3" loading="lazy"><p>Memory 03 ♡</p></div>
-    <div class="photo-card"><img src="photo4.jpg.png" alt="Souvenir 4" loading="lazy"><p>Memory 04 ♡</p></div>
-    <div class="photo-card"><img src="photo5.jpg.png" alt="Souvenir 5" loading="lazy"><p>Memory 05 ♡</p></div>
-    <div class="photo-card"><img src="photo6.jpg .png" alt="Souvenir 6" loading="lazy"><p>Memory 06 ♡</p></div>
-    <div class="photo-card"><img src="photo7.jpg.png" alt="Souvenir 7" loading="lazy"><p>Memory 07 ♡</p></div>
-    <div class="photo-card"><img src="photo8.jpg.png" alt="Souvenir 8" loading="lazy"><p>Memory 08 ♡</p></div>
-    <div class="photo-card"><img src="photo9.jpg.png" alt="Souvenir 9" loading="lazy"><p>Memory 09 ♡</p></div>
-    <div class="photo-card"><img src="photo10.jpg .png" alt="Souvenir 10" loading="lazy"><p>Memory 10 ♡</p></div>
-    <div class="photo-card"><img src="photo11.jpg.png" alt="Souvenir 11" loading="lazy"><p>Memory 11 ♡</p></div>
-    <div class="photo-card"><img src="photo12.jpg.png" alt="Souvenir 12" loading="lazy"><p>Memory 12 ♡</p></div>
-    <div class="photo-card"><img src="photo13.jpg .png" alt="Souvenir 13" loading="lazy"><p>Memory 13 ♡</p></div>
-    <div class="photo-card"><img src="photo14.jpg .png" alt="Souvenir 14" loading="lazy"><p>Memory 14 ♡</p></div>
-    <div class="photo-card"><img src="photo15.jpg .png" alt="Souvenir 15" loading="lazy"><p>Memory 15 ♡</p></div>
-    <div class="photo-card"><img src="photo16.jpg .png" alt="Souvenir 16" loading="lazy"><p>Memory 16 ♡</p></div>
-    <div class="photo-card"><img src="photo17.jpg .png" alt="Souvenir 17" loading="lazy"><p>Memory 17 ♡</p></div>
-    <div class="photo-card"><img src="photo18.jpg .png" alt="Souvenir 18" loading="lazy"><p>Memory 18 ♡</p></div>
-    <div class="photo-card"><img src="photo19.jpg.png" alt="Souvenir 19" loading="lazy"><p>Memory 19 ♡</p></div>
-    <div class="photo-card"><img src="photo20.jpg .png" alt="Souvenir 20" loading="lazy"><p>Memory 20 ♡</p></div>
-    <div class="photo-card"><img src="photo21.jpg .png" alt="Souvenir 21" loading="lazy"><p>Memory 21 ♡</p></div>
-    <div class="photo-card"><img src="photo22.jpg .jpeg" alt="Souvenir 22" loading="lazy"><p>Memory 22 ♡</p></div>
+<section class="letter-section">
+  <div class="section-title">
+    <small id="letterSmall">Un mot du cœur</small>
+    <h2 id="letterTitle">Une lettre pour toi</h2>
   </div>
-</section>
 
-<section class="messages reveal">
-  <h2 class="section-title" data-fr="Quelques petits rappels" data-en="A few little reminders">
-    Quelques petits rappels
-  </h2>
+  <div class="letter-card">
+    <h3>Ma Brodeur ♡</h3>
 
-  <p class="section-subtitle"
-     data-fr="Parce que certaines choses méritent d'être répétées."
-     data-en="Because some things deserve to be said again.">
-    Parce que certaines choses méritent d'être répétées.
-  </p>
-
-  <div class="message-grid">
-    <div class="message-card">
-      <div class="heart">♡</div>
-      <p data-fr="Tu es une personne précieuse, et ta présence compte énormément."
-         data-en="You are precious, and your presence means so much.">
-        Tu es une personne précieuse, et ta présence compte énormément.
-      </p>
-    </div>
-
-    <div class="message-card">
-      <div class="heart">♡</div>
-      <p data-fr="Merci pour les sourires, les discussions et tous ces petits moments."
-         data-en="Thank you for the smiles, conversations, and all those little moments.">
-        Merci pour les sourires, les discussions et tous ces petits moments.
-      </p>
-    </div>
-
-    <div class="message-card">
-      <div class="heart">♡</div>
-      <p data-fr="J'espère que nous continuerons à créer de beaux souvenirs ensemble."
-         data-en="I hope we will keep creating beautiful memories together.">
-        J'espère que nous continuerons à créer de beaux souvenirs ensemble.
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="video-section reveal">
-  <h2 class="section-title" data-fr="Un souvenir en vidéo" data-en="A memory in motion">
-    Un souvenir en vidéo
-  </h2>
-
-  <p class="section-subtitle"
-     data-fr="Parce que certains souvenirs sont encore plus beaux lorsqu'ils prennent vie."
-     data-en="Because some memories are even more beautiful when they come to life.">
-    Parce que certains souvenirs sont encore plus beaux lorsqu'ils prennent vie.
-  </p>
-
-  <div class="video-frame">
-    <video controls playsinline preload="metadata">
-      <source src="vidéo.mp4.MOV" type="video/quicktime">
-      Ton navigateur ne peut pas lire cette vidéo.
-    </video>
-  </div>
-</section>
-
-<section class="letter-section reveal">
-  <h2 class="section-title" data-fr="Une lettre pour toi" data-en="A letter for you">
-    Une lettre pour toi
-  </h2>
-
-  <p class="section-subtitle"
-     data-fr="Il y a des choses que j'aimerais que tu n'oublies jamais..."
-     data-en="There are some things I want you never to forget...">
-    Il y a des choses que j'aimerais que tu n'oublies jamais...
-  </p>
-
-  <div class="envelope">
-    <p class="script" style="font-size:2.5rem;"
-       data-fr="Pour ma Brodeur ♡"
-       data-en="For my Brodeur ♡">
-      Pour ma Brodeur ♡
-    </p>
-
-    <p style="margin:15px 0 25px; font-size:.9rem;"
-       data-fr="Un petit mot qui vient du cœur."
-       data-en="A little message from the heart.">
-      Un petit mot qui vient du cœur.
-    </p>
-
-    <button class="main-button" onclick="openLetter()" id="letterButton"
-       data-fr="Ouvrir ma lettre ♡"
-       data-en="Open my letter ♡">
-      Ouvrir ma lettre ♡
-    </button>
-
-    <div class="letter-content" id="letterContent">
+    <div class="letter-content">
       <p>Ma Brodeur,</p>
 
-      <br>
+      <p>Je ne sais pas toujours trouver les mots justes pour dire ce que les gens comptent pour moi. Mais aujourd'hui, j'avais besoin de te le dire, à toi.</p>
 
-      <p>
-        Je ne sais pas toujours trouver les mots justes pour dire ce que les gens comptent pour moi. Mais aujourd'hui, j'avais besoin de te le dire, à toi.
-      </p>
+      <p>Tu n'es pas juste une amie pour moi. Tu as une place particulière dans mon cœur, une place que personne d'autre n'a.</p>
 
-      <br>
+      <p>Merci pour tout ce qu'on partage. Pour tes rires qui me font du bien, pour nos conversations où je peux être moi-même sans faire semblant, et même pour ces petits moments tout simples qui, avec toi, deviennent de beaux souvenirs que je garde précieusement.</p>
 
-      <p>
-        Tu n'es pas juste une amie pour moi. Tu as une place particulière dans mon cœur, une place que personne d'autre n'a.
-      </p>
+      <p>Merci d'être cette personne à qui je peux tout dire. Celle qui m'écoute, qui me comprend, et qui est là.</p>
 
-      <br>
+      <p>Je remercie Jéhovah de t'avoir mise sur mon chemin. Je sais que ce n'est pas un hasard. Et je prie pour que notre amitié continue de grandir, qu'elle reste sincère, joyeuse, et qu'on se crée encore plein de souvenirs ensemble.</p>
 
-      <p>
-        Merci pour tout ce qu'on partage. Pour tes rires qui me font du bien, pour nos conversations où je peux être moi-même sans faire semblant, et même pour ces petits moments tout simples qui, avec toi, deviennent de beaux souvenirs que je garde précieusement.
-      </p>
+      <p>S'il te plaît, n'oublie jamais ça : tu es importante pour moi. Vraiment importante. Et tu auras toujours ta place, bien à toi, dans mon cœur.</p>
 
-      <br>
-
-      <p>
-        Merci d'être cette personne à qui je peux tout dire. Celle qui m'écoute, qui me comprend, et qui est là.
-      </p>
-
-      <br>
-
-      <p>
-        Je remercie Jéhovah de t'avoir mise sur mon chemin. Je sais que ce n'est pas un hasard. Et je prie pour que notre amitié continue de grandir, qu'elle reste sincère, joyeuse, et qu'on se crée encore plein de souvenirs ensemble.
-      </p>
-
-      <br>
-
-      <p>
-        S'il te plaît, n'oublie jamais ça : tu es importante pour moi. Vraiment importante. Et tu auras toujours ta place, bien à toi, dans mon cœur.
-      </p>
-
-      <div class="letter-signature">
-        Avec toute mon affection ♡
-      </div>
+      <div class="letter-signature">Avec toute mon affection ♡</div>
     </div>
   </div>
-</section>
-
-<section class="closing">
-  <h2>One and Only Brodeur ♡</h2>
-
-  <p data-fr="À tous les souvenirs déjà créés, à ceux que nous sommes encore en train de créer et à tous ceux qui nous attendent."
-     data-en="To all the memories we've made, the ones we're making, and all the beautiful ones still waiting for us.">
-    À tous les souvenirs déjà créés, à ceux que nous sommes encore en train de créer et à tous ceux qui nous attendent.
-  </p>
-
-  <p style="font-family:'Great Vibes',cursive; font-size:2rem; margin-top:25px;">
-    Forever grateful ♡
-  </p>
 </section>
 
 <footer>
-  Made with love ♡ One and Only Brodeur
+  <p>One and Only Brodeur ♡</p>
+  <small id="footerText">Une amitié que je garde précieusement</small>
 </footer>
 
 <script>
-let currentLanguage = "fr";
+let english = false;
 
 function toggleLanguage() {
-  currentLanguage = currentLanguage === "fr" ? "en" : "fr";
+  english = !english;
 
-  document.querySelectorAll("[data-fr]").forEach(element => {
-    const translation = element.getAttribute("data-" + currentLanguage);
+  document.getElementById("eyebrow").textContent =
+    english ? "A precious friendship" : "Une amitié précieuse";
 
-    if (translation) {
-      element.textContent = translation;
-    }
-  });
+  document.getElementById("heroText").textContent =
+    english
+    ? "Some people make life more beautiful simply by being part of it. You are one of those people."
+    : "Certaines personnes rendent la vie plus belle simplement en en faisant partie. Tu es l'une de ces personnes.";
 
-  document.getElementById("languageButton").textContent =
-    currentLanguage === "fr" ? "English" : "Français";
+  document.getElementById("scrollText").textContent =
+    english ? "Scroll to discover ↓" : "Fais défiler pour découvrir ↓";
+
+  document.getElementById("introSmall").textContent =
+    english ? "A little thought" : "Une petite pensée";
+
+  document.getElementById("introTitle").textContent =
+    english ? "To my Brodeur" : "À ma Brodeur";
+
+  document.getElementById("introText").textContent =
+    english
+    ? "Some encounters become memories, and some memories hold a special place in our hearts. This little page celebrates the moments we share and our beautiful friendship."
+    : "Il y a des rencontres qui deviennent des souvenirs, et des souvenirs qui prennent une place particulière dans le cœur. Cette petite page est une façon de célébrer tous ces moments que nous partageons et cette belle amitié.";
+
+  document.getElementById("gallerySmall").textContent =
+    english ? "Our little memories" : "Nos petits souvenirs";
+
+  document.getElementById("galleryTitle").textContent =
+    english ? "A collection of us ♡" : "Une collection de nous ♡";
+
+  document.getElementById("messageSmall").textContent =
+    english ? "A few words for you" : "Quelques mots pour toi";
+
+  document.getElementById("messageTitle").textContent =
+    english ? "Because you matter ♡" : "Parce que tu comptes ♡";
+
+  document.getElementById("letterSmall").textContent =
+    english ? "A message from the heart" : "Un mot du cœur";
+
+  document.getElementById("letterTitle").textContent =
+    english ? "A letter for you" : "Une lettre pour toi";
+
+  document.getElementById("footerText").textContent =
+    english ? "A friendship I treasure" : "Une amitié que je garde précieusement";
 }
-
-function openLetter() {
-  const letter = document.getElementById("letterContent");
-  const button = document.getElementById("letterButton");
-
-  letter.classList.toggle("open");
-
-  if (letter.classList.contains("open")) {
-    button.textContent = currentLanguage === "fr"
-      ? "Refermer la lettre ♡"
-      : "Close the letter ♡";
-  } else {
-    button.textContent = currentLanguage === "fr"
-      ? "Ouvrir ma lettre ♡"
-      : "Open my letter ♡";
-  }
-}
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-    }
-  });
-}, {
-  threshold: 0.12
-});
-
-document.querySelectorAll(".reveal").forEach(element => {
-  observer.observe(element);
-});
 
 function createHeart() {
   const heart = document.createElement("div");
   heart.className = "floating-heart";
-  heart.textContent = Math.random() > 0.5 ? "♡" : "♥";
-
+  heart.textContent = "♡";
   heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (12 + Math.random() * 20) + "px";
-  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+  heart.style.fontSize = (12 + Math.random() * 18) + "px";
+  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
 
   document.body.appendChild(heart);
 
   setTimeout(() => {
     heart.remove();
-  }, 10000);
+  }, 8000);
 }
 
-setInterval(createHeart, 900);
+setInterval(createHeart, 1400);
 </script>
 
 </body>
