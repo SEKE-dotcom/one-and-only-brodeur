@@ -5,585 +5,624 @@ index.html
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff0f4">
+<meta name="theme-color" content="#f8edf0">
 <title>One and Only Brodeur ♡</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --cream: #fffaf7;
-  --pink: #f8dce5;
-  --rose: #c77d91;
-  --dark: #543b45;
-  --light: #fff0f4;
+:root{
+  --rose:#c9879b;
+  --rose-dark:#9e5d73;
+  --pink:#f4dce4;
+  --cream:#fffaf7;
+  --ink:#49363d;
+  --muted:#8b737b;
+  --white:#fff;
+  --shadow:0 18px 55px rgba(116,65,83,.12);
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+button{font:inherit}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+.loader{
+  position:fixed;inset:0;background:#f8edf0;z-index:1000;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:14px;
+  transition:opacity .8s,visibility .8s;
+}
+.loader.hide{opacity:0;visibility:hidden}
+.loader-heart{font-size:42px;animation:pulse 1s infinite}
+.loader p{font-size:11px;letter-spacing:4px;color:var(--rose-dark)}
+@keyframes pulse{50%{transform:scale(1.25)}}
+
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:50;
+  padding:16px 6%;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,250,247,.82);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(201,135,155,.12);
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;font-weight:700;color:var(--rose-dark);
+}
+.nav-links{display:flex;gap:24px;font-size:11px;letter-spacing:1px}
+.nav-links a{color:var(--muted);transition:.3s}
+.nav-links a:hover{color:var(--rose-dark)}
+.menu-btn{display:none;border:0;background:none;font-size:25px;color:var(--rose-dark)}
+
+.hero{
+  min-height:100svh;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:130px 22px 90px;
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 20% 20%,#f8e3e9 0,transparent 42%),
+    radial-gradient(ellipse at 85% 75%,#f4e7dc 0,transparent 38%),
+    linear-gradient(135deg,#fffaf7,#f8edf0);
+}
+.hero:before,.hero:after{
+  content:"";position:absolute;border:1px solid rgba(201,135,155,.23);
+  border-radius:50%;width:420px;height:420px;
+}
+.hero:before{top:-250px;left:-170px}
+.hero:after{bottom:-280px;right:-150px;width:520px;height:520px}
+.hero-content{position:relative;z-index:2;max-width:850px}
+.eyebrow{
+  text-transform:uppercase;letter-spacing:5px;font-size:10px;
+  color:var(--rose-dark);margin-bottom:25px;
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(55px,10vw,112px);
+  line-height:.92;font-weight:500;
+  color:#684653;
+}
+.hero h1 span{display:block;font-style:italic;color:var(--rose)}
+.hero-subtitle{
+  max-width:520px;margin:30px auto 35px;
+  color:var(--muted);font-size:14px;line-height:2;
+}
+.hero-date{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--rose-dark)}
+.primary-btn{
+  display:inline-flex;align-items:center;gap:12px;
+  background:var(--rose-dark);color:white;
+  padding:15px 25px;border-radius:40px;
+  border:1px solid var(--rose-dark);font-size:11px;
+  letter-spacing:1.5px;text-transform:uppercase;
+  transition:.3s;cursor:pointer;
+}
+.primary-btn:hover{background:transparent;color:var(--rose-dark);transform:translateY(-3px)}
+.scroll-note{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  font-size:9px;letter-spacing:3px;color:var(--muted);
+}
+.scroll-note span{display:block;font-size:20px;margin-top:7px;animation:down 1.5s infinite}
+@keyframes down{50%{transform:translateY(7px)}}
+
+.floating-heart{
+  position:fixed;bottom:-30px;z-index:3;pointer-events:none;
+  color:rgba(201,135,155,.45);animation:floatUp linear forwards;
+}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+
+.section{padding:105px 7%;position:relative}
+.section-heading{text-align:center;max-width:650px;margin:0 auto 65px}
+.kicker{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--rose-dark);margin-bottom:15px}
+.section-heading h2{
+  font:500 clamp(39px,6vw,65px)/1.05 'Cormorant Garamond',serif;
+  color:#684653;
+}
+.section-heading p{font-size:13px;color:var(--muted);line-height:1.9;margin-top:18px}
+
+.intro{
+  background:white;text-align:center;padding:95px 22px;
+}
+.intro .quote{
+  max-width:760px;margin:auto;
+  font:italic 30px/1.45 'Cormorant Garamond',serif;
+  color:#805567;
+}
+.intro .small-heart{color:var(--rose);font-size:24px;margin-top:24px}
+
+.story{background:#fcf4f1}
+.timeline{max-width:850px;margin:auto;position:relative}
+.timeline:before{
+  content:"";position:absolute;left:50%;top:0;bottom:0;
+  width:1px;background:#dfb7c3;transform:translateX(-50%);
+}
+.chapter{
+  width:50%;padding:0 45px 65px;position:relative;
+}
+.chapter:nth-child(even){margin-left:50%}
+.chapter:before{
+  content:"";position:absolute;top:8px;right:-6px;
+  width:11px;height:11px;border-radius:50%;
+  background:var(--rose);border:4px solid #fcf4f1;
+  box-sizing:content-box;
+}
+.chapter:nth-child(even):before{left:-6px;right:auto}
+.chapter-number{font-size:10px;letter-spacing:3px;color:var(--rose-dark)}
+.chapter h3{
+  font:600 31px/1.1 'Cormorant Garamond',serif;
+  color:#795365;margin:13px 0;
+}
+.chapter p{font-size:13px;line-height:2;color:var(--muted)}
+.chapter .ornament{font-size:20px;color:var(--rose);margin-top:18px}
+
+.memories{background:#fffaf7}
+.gallery{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:22px;max-width:1150px;margin:auto;
+}
+.photo{
+  background:white;padding:10px 10px 17px;
+  box-shadow:var(--shadow);border-radius:3px;
+  cursor:pointer;transition:.35s;
+}
+.photo:nth-child(3n+1){transform:rotate(-2deg)}
+.photo:nth-child(3n+2){transform:rotate(1.5deg)}
+.photo:hover{transform:translateY(-9px) rotate(0) scale(1.025);z-index:2}
+.photo img{
+  width:100%;height:245px;object-fit:cover;
+  background:#f3e5e9;
+}
+.photo figcaption{
+  text-align:center;padding-top:12px;
+  font:italic 17px 'Cormorant Garamond',serif;color:#896575;
+}
+.gallery-note{text-align:center;margin:35px auto 0;color:var(--muted);font-size:12px}
+
+.lightbox{
+  position:fixed;inset:0;background:rgba(39,25,31,.94);
+  z-index:200;display:none;align-items:center;justify-content:center;
+  padding:25px;
+}
+.lightbox.show{display:flex}
+.lightbox img{max-height:85vh;max-width:90vw;object-fit:contain;border-radius:5px}
+.lightbox button{
+  position:absolute;top:22px;right:25px;
+  background:none;border:0;color:white;font-size:35px;cursor:pointer;
 }
 
-html {
-  scroll-behavior: smooth;
+.messages{background:#f8edf0}
+.message-grid{
+  max-width:1050px;margin:auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
 }
-
-body {
-  background: var(--cream);
-  color: var(--dark);
-  font-family: 'Montserrat', sans-serif;
-  overflow-x: hidden;
+.message-card{
+  min-height:300px;background:rgba(255,255,255,.75);
+  border:1px solid #edd6de;padding:32px 25px;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;
+  box-shadow:0 12px 35px rgba(116,65,83,.06);
+  transition:.35s;cursor:pointer;position:relative;overflow:hidden;
 }
-
-button {
-  font-family: inherit;
-  cursor: pointer;
+.message-card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.message-icon{font-size:30px;color:var(--rose);margin-bottom:20px}
+.message-card h3{font:600 26px 'Cormorant Garamond',serif;color:#795365}
+.message-card .hint{font-size:10px;letter-spacing:2px;color:var(--rose-dark);margin-top:18px;text-transform:uppercase}
+.message-text{
+  display:none;font-size:13px;line-height:2;color:var(--muted);margin-top:20px;
 }
+.message-card.open .message-text{display:block}
+.message-card.open .hint{display:none}
 
-.hero {
-  min-height: 100vh;
-  padding: 35px 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  background: linear-gradient(145deg, #fff8f5, #f9e1e8, #fff1f3);
-  position: relative;
+.letter-section{
+  background:linear-gradient(140deg,#fffaf7,#f7e7eb);
+  padding:110px 22px;
 }
-
-.eyebrow {
-  font-size: 11px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  margin-bottom: 22px;
+.envelope{
+  max-width:760px;margin:auto;background:#fffdfb;
+  padding:clamp(30px,7vw,75px);
+  box-shadow:0 25px 75px rgba(116,65,83,.12);
+  border:1px solid #f0dce2;position:relative;
 }
-
-.hero h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(48px, 12vw, 85px);
-  font-weight: 500;
-  line-height: 1;
+.envelope:before{
+  content:"";position:absolute;inset:12px;border:1px solid #f0dce2;pointer-events:none;
 }
-
-.hero h1 span {
-  display: block;
-  font-family: 'Great Vibes', cursive;
-  font-size: 1.15em;
-  color: var(--rose);
-  margin-top: 12px;
+.letter-top{text-align:center;font-size:11px;letter-spacing:4px;color:var(--rose-dark);margin-bottom:35px}
+.letter-title{
+  font:italic 42px 'Cormorant Garamond',serif;color:#805567;
+  text-align:center;margin-bottom:30px;
 }
+.letter-body{font:18px/1.9 'Cormorant Garamond',serif;color:#70545f;position:relative}
+.letter-body p{margin-bottom:20px}
+.signature{text-align:right;font:italic 25px 'Cormorant Garamond',serif;color:var(--rose-dark);margin-top:35px}
 
-.hero p {
-  max-width: 500px;
-  font-size: 13px;
-  line-height: 2;
-  margin: 25px auto;
+.final-section{
+  min-height:65vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:90px 22px;background:#684653;color:white;
+  position:relative;overflow:hidden;
 }
-
-.heart {
-  color: var(--rose);
-  font-size: 25px;
-  animation: pulse 1.8s infinite;
+.final-section:before,.final-section:after{
+  content:"♡";position:absolute;color:rgba(255,255,255,.06);
+  font:300px 'Cormorant Garamond',serif;
 }
-
-@keyframes pulse {
-  50% { transform: scale(1.25); }
+.final-section:before{top:-70px;left:-20px}
+.final-section:after{bottom:-120px;right:-10px}
+.final-section .kicker{color:#edc4d1}
+.final-section h2{
+  font:italic 65px/1.05 'Cormorant Garamond',serif;
+  max-width:750px;position:relative;z-index:1;
 }
+.final-section p{font-size:13px;line-height:2;color:#ead8df;margin-top:25px;max-width:500px;position:relative;z-index:1}
+.final-heart{font-size:35px;margin-top:30px;animation:pulse 1.8s infinite}
 
-.scroll {
-  margin-top: 40px;
-  color: var(--rose);
-  font-size: 11px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
+footer{
+  padding:25px;text-align:center;background:#49343d;
+  color:#d9bdc7;font-size:10px;letter-spacing:2px;
 }
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
 
-.language {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  border: 1px solid var(--rose);
-  background: transparent;
-  color: var(--dark);
-  border-radius: 25px;
-  padding: 9px 15px;
-  font-size: 11px;
+@media(max-width:850px){
+  .gallery{grid-template-columns:repeat(3,1fr)}
+  .message-grid{grid-template-columns:1fr}
+  .message-card{min-height:230px}
 }
-
-section {
-  padding: 75px 20px;
-}
-
-.section-title {
-  text-align: center;
-  margin-bottom: 35px;
-}
-
-.section-title small {
-  color: var(--rose);
-  font-size: 10px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-}
-
-.section-title h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(34px, 8vw, 48px);
-  font-weight: 500;
-  margin-top: 10px;
-}
-
-.intro {
-  max-width: 700px;
-  margin: auto;
-  text-align: center;
-  line-height: 2;
-  font-size: 14px;
-}
-
-.gallery-section {
-  background: #fff3f5;
-}
-
-.gallery {
-  max-width: 1050px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 17px;
-}
-
-.photo {
-  background: white;
-  padding: 9px 9px 18px;
-  box-shadow: 0 5px 20px #9e68731a;
-  transform: rotate(var(--rotation));
-  transition: transform .3s ease, box-shadow .3s ease;
-}
-
-.photo:hover {
-  transform: rotate(0deg) scale(1.03);
-  box-shadow: 0 10px 25px #9e687333;
-}
-
-.photo img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  display: block;
-  background: #f4dfe5;
-}
-
-.photo p {
-  text-align: center;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 17px;
-  padding-top: 10px;
-}
-
-.messages {
-  max-width: 750px;
-  margin: auto;
-  display: grid;
-  gap: 18px;
-}
-
-.message {
-  background: white;
-  border: 1px solid #f2dce3;
-  padding: 25px;
-  text-align: center;
-  border-radius: 4px;
-  box-shadow: 0 5px 20px #9e687310;
-}
-
-.message p {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 21px;
-  line-height: 1.6;
-}
-
-.message span {
-  display: block;
-  color: var(--rose);
-  margin-top: 12px;
-  font-size: 19px;
-}
-
-.letter-section {
-  background: linear-gradient(145deg, #f9e5eb, #fff7f4);
-  text-align: center;
-}
-
-.letter-card {
-  max-width: 650px;
-  margin: auto;
-  padding: 35px 25px;
-  background: #fffdfb;
-  box-shadow: 0 10px 35px #8e53621a;
-  border: 1px solid #f0d9df;
-}
-
-.letter-card h3 {
-  font-family: 'Great Vibes', cursive;
-  font-size: 38px;
-  color: var(--rose);
-  margin-bottom: 20px;
-}
-
-.letter-content {
-  text-align: left;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 19px;
-  line-height: 1.8;
-}
-
-.letter-content p {
-  margin-bottom: 16px;
-}
-
-.letter-signature {
-  text-align: right;
-  font-family: 'Great Vibes', cursive;
-  font-size: 30px;
-  color: var(--rose);
-  margin-top: 25px;
-}
-
-footer {
-  padding: 45px 20px;
-  text-align: center;
-  background: #fffaf7;
-}
-
-footer p {
-  font-family: 'Great Vibes', cursive;
-  color: var(--rose);
-  font-size: 30px;
-}
-
-footer small {
-  display: block;
-  margin-top: 15px;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.floating-heart {
-  position: fixed;
-  bottom: -20px;
-  color: #d58da1;
-  pointer-events: none;
-  animation: floatUp 6s linear forwards;
-  z-index: 5;
-}
-
-@keyframes floatUp {
-  to {
-    transform: translateY(-110vh) rotate(30deg);
-    opacity: 0;
+@media(max-width:600px){
+  nav{padding:13px 5%}
+  .logo{font-size:21px}
+  .nav-links{
+    display:none;position:absolute;top:58px;left:0;width:100%;
+    padding:25px;background:#fffaf7;flex-direction:column;text-align:center;
+    box-shadow:var(--shadow);
   }
-}
-
-@media (min-width: 650px) {
-  .gallery {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+  .hero{min-height:92svh}
+  .hero h1{font-size:62px}
+  .section{padding:80px 6%}
+  .intro{padding:75px 23px}
+  .intro .quote{font-size:25px}
+  .timeline:before{left:8px}
+  .chapter,.chapter:nth-child(even){
+    width:100%;margin-left:0;padding:0 0 50px 40px;
   }
-}
-
-@media (min-width: 950px) {
-  .gallery {
-    grid-template-columns: repeat(4, 1fr);
-  }
+  .chapter:before,.chapter:nth-child(even):before{left:2px;right:auto}
+  .gallery{grid-template-columns:repeat(2,1fr);gap:13px}
+  .photo{padding:7px 7px 13px}
+  .photo img{height:185px}
+  .photo figcaption{font-size:15px}
+  .final-section h2{font-size:49px}
+  .letter-title{font-size:35px}
+  .letter-body{font-size:17px}
 }
 </style>
 </head>
 
 <body>
 
-<header class="hero">
-  <button class="language" onclick="toggleLanguage()">FR / EN</button>
+<div class="loader" id="loader">
+  <div class="loader-heart">♡</div>
+  <p>UN PETIT UNIVERS À NOUS</p>
+</div>
 
-  <div class="eyebrow" id="eyebrow">Une amitié précieuse</div>
+<nav>
+  <a href="#accueil" class="logo">One & Only ♡</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#histoire">NOTRE HISTOIRE</a>
+    <a href="#souvenirs">SOUVENIRS</a>
+    <a href="#messages">PETITS MOTS</a>
+    <a href="#lettre">LA LETTRE</a>
+  </div>
+  <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu">☰</button>
+</nav>
 
-  <h1>
-    One and Only
-    <span>Brodeur ♡</span>
-  </h1>
-
-  <p id="heroText">
-    Certaines personnes rendent la vie plus belle simplement
-    en en faisant partie. Tu es l'une de ces personnes.
-  </p>
-
-  <div class="heart">♡</div>
-  <div class="scroll" id="scrollText">Fais défiler pour découvrir ↓</div>
+<header class="hero" id="accueil">
+  <div class="hero-content">
+    <p class="eyebrow">Un petit endroit rien qu'à nous</p>
+    <h1>One and <span>Only Brodeur</span></h1>
+    <p class="hero-subtitle">
+      Certaines rencontres deviennent de jolis souvenirs.
+      Et puis il y a celles qui deviennent une partie de notre histoire.
+      Voici un petit bout de la nôtre.
+    </p>
+    <p class="hero-date">Pour toi, ma Brodeur ♡</p>
+    <br><br>
+    <a href="#intro" class="primary-btn">Entrer dans notre histoire <span>♡</span></a>
+  </div>
+  <div class="scroll-note">FAIS DÉFILER POUR DÉCOUVRIR<span>⌄</span></div>
 </header>
 
-<section>
-  <div class="section-title">
-    <small id="introSmall">Une petite pensée</small>
-    <h2 id="introTitle">À ma Brodeur</h2>
+<section class="intro" id="intro">
+  <div class="reveal">
+    <p class="kicker">Une amitié qui compte</p>
+    <p class="quote">
+      « Il y a des personnes qui arrivent dans notre vie
+      et qui, sans faire de bruit, finissent par y occuper
+      une place immense. »
+    </p>
+    <div class="small-heart">♡</div>
+  </div>
+</section>
+
+<section class="section story" id="histoire">
+  <div class="section-heading reveal">
+    <p class="kicker">Les pages de notre histoire</p>
+    <h2>Et si on remontait le fil ?</h2>
+    <p>Parce que les belles amitiés ont elles aussi leurs premiers chapitres.</p>
   </div>
 
-  <p class="intro" id="introText">
-    Il y a des rencontres qui deviennent des souvenirs,
-    et des souvenirs qui prennent une place particulière
-    dans le cœur. Cette petite page est une façon de célébrer
-    tous ces moments que nous partageons et cette belle amitié.
+  <div class="timeline">
+    <article class="chapter reveal">
+      <span class="chapter-number">CHAPITRE 01</span>
+      <h3>Là où tout a commencé</h3>
+      <p>
+        À l'École des pionniers, nos chemins se sont croisés.
+        À ce moment-là, nous ne savions peut-être pas encore
+        quelle place cette rencontre allait prendre dans nos vies.
+        Mais c'est là que notre histoire a commencé à s'écrire.
+      </p>
+      <div class="ornament">✧ ♡ ✧</div>
+    </article>
+
+    <article class="chapter reveal">
+      <span class="chapter-number">CHAPITRE 02</span>
+      <h3>Petit à petit, plus proches</h3>
+      <p>
+        Au fil du temps, les échanges ont pris une autre dimension.
+        On a appris à mieux se connaître, à partager davantage,
+        et cette relation a commencé à devenir quelque chose
+        de vraiment précieux.
+      </p>
+      <div class="ornament">♡</div>
+    </article>
+
+    <article class="chapter reveal">
+      <span class="chapter-number">CHAPITRE 03</span>
+      <h3>De plus en plus proches</h3>
+      <p>
+        Les discussions, les fous rires, les petites histoires,
+        les moments simples… Toutes ces choses ont construit
+        des souvenirs que je garde avec beaucoup d'affection.
+      </p>
+      <div class="ornament">✧ ♡ ✧</div>
+    </article>
+
+    <article class="chapter reveal">
+      <span class="chapter-number">CHAPITRE 04</span>
+      <h3>Une personne devenue précieuse</h3>
+      <p>
+        Aujourd'hui, je peux dire que tu as une place particulière
+        dans ma vie. Je ne sais pas tout ce que l'avenir nous réserve,
+        mais j'espère qu'il nous offrira encore beaucoup de beaux
+        moments à partager.
+      </p>
+      <div class="ornament">♡</div>
+    </article>
+  </div>
+</section>
+
+<section class="section memories" id="souvenirs">
+  <div class="section-heading reveal">
+    <p class="kicker">Notre petit album</p>
+    <h2>Des moments à garder</h2>
+    <p>Chaque photo est un petit morceau de notre histoire. Clique dessus pour la voir en grand.</p>
+  </div>
+
+  <div class="gallery" id="gallery">
+    <figure class="photo reveal"><img src="photo1.jpg.png" alt="Souvenir 1" loading="lazy"><figcaption>Un joli souvenir ♡</figcaption></figure>
+    <figure class="photo reveal"><img src="photo2.jpg.png" alt="Souvenir 2" loading="lazy"><figcaption>Un moment à nous</figcaption></figure>
+    <figure class="photo reveal"><img src="photo3.jpg.png" alt="Souvenir 3" loading="lazy"><figcaption>À garder précieusement</figcaption></figure>
+    <figure class="photo reveal"><img src="photo4.jpg.png" alt="Souvenir 4" loading="lazy"><figcaption>Nos petits instants</figcaption></figure>
+    <figure class="photo reveal"><img src="photo5.jpg.png" alt="Souvenir 5" loading="lazy"><figcaption>Un souvenir de plus</figcaption></figure>
+    <figure class="photo reveal"><img src="photo6.jpg%20.png" alt="Souvenir 6" loading="lazy"><figcaption>Tout simplement nous</figcaption></figure>
+    <figure class="photo reveal"><img src="photo7.jpg.png" alt="Souvenir 7" loading="lazy"><figcaption>Un instant précieux</figcaption></figure>
+    <figure class="photo reveal"><img src="photo8.jpg.png" alt="Souvenir 8" loading="lazy"><figcaption>Encore un joli moment</figcaption></figure>
+    <figure class="photo reveal"><img src="photo9.jpg.png" alt="Souvenir 9" loading="lazy"><figcaption>Des souvenirs heureux</figcaption></figure>
+    <figure class="photo reveal"><img src="photo10.jpg%20.png" alt="Souvenir 10" loading="lazy"><figcaption>À ne pas oublier</figcaption></figure>
+    <figure class="photo reveal"><img src="photo11.jpg.png" alt="Souvenir 11" loading="lazy"><figcaption>Un petit bout de nous</figcaption></figure>
+    <figure class="photo reveal"><img src="photo12.jpg.png" alt="Souvenir 12" loading="lazy"><figcaption>Une belle complicité</figcaption></figure>
+    <figure class="photo reveal"><img src="photo13.jpg%20.png" alt="Souvenir 13" loading="lazy"><figcaption>Ces moments-là</figcaption></figure>
+    <figure class="photo reveal"><img src="photo14.jpg%20.png" alt="Souvenir 14" loading="lazy"><figcaption>Un souvenir qui reste</figcaption></figure>
+    <figure class="photo reveal"><img src="photo15.jpg%20.png" alt="Souvenir 15" loading="lazy"><figcaption>Avec affection ♡</figcaption></figure>
+    <figure class="photo reveal"><img src="photo16.jpg%20.png" alt="Souvenir 16" loading="lazy"><figcaption>Une histoire à nous</figcaption></figure>
+    <figure class="photo reveal"><img src="photo17.jpg.png" alt="Souvenir 17" loading="lazy"><figcaption>Encore et encore</figcaption></figure>
+    <figure class="photo reveal"><img src="photo18.jpg.png" alt="Souvenir 18" loading="lazy"><figcaption>Des instants précieux</figcaption></figure>
+    <figure class="photo reveal"><img src="photo19.jpg.png" alt="Souvenir 19" loading="lazy"><figcaption>À chérir longtemps</figcaption></figure>
+    <figure class="photo reveal"><img src="photo20.jpg%20.png" alt="Souvenir 20" loading="lazy"><figcaption>Un sourire, un souvenir</figcaption></figure>
+    <figure class="photo reveal"><img src="photo21.jpg%20.png" alt="Souvenir 21" loading="lazy"><figcaption>Notre album continue</figcaption></figure>
+    <figure class="photo reveal"><img src="photo22.jpg.jpeg" alt="Souvenir 22" loading="lazy"><figcaption>Et ce n'est pas fini ♡</figcaption></figure>
+  </div>
+  <p class="gallery-note">22 petits morceaux de notre histoire. Et tellement d'autres à venir…</p>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <button id="closeLightbox" aria-label="Fermer">×</button>
+  <img src="" alt="Photo agrandie" id="lightboxImg">
+</div>
+
+<section class="section messages" id="messages">
+  <div class="section-heading reveal">
+    <p class="kicker">À lire doucement</p>
+    <h2>Quelques mots pour toi</h2>
+    <p>J'ai glissé ici trois petits messages. Clique sur chacun pour découvrir ce que j'avais envie de te dire.</p>
+  </div>
+
+  <div class="message-grid">
+    <article class="message-card reveal">
+      <div class="message-icon">♡</div>
+      <h3>Les petits moments</h3>
+      <p class="hint">Ouvrir le message +</p>
+      <p class="message-text">
+        J'aime tous ces petits moments qu'on partage, nos discussions,
+        nos fous rires, nos petites histoires et même ces instants tout
+        simples qui n'ont l'air de rien. Ce sont justement ces petites
+        choses qui rendent notre amitié si précieuse à mes yeux.
+        Je ne te le dis peut-être pas assez, mais je suis vraiment
+        heureuse de t'avoir dans ma vie. ♡
+      </p>
+    </article>
+
+    <article class="message-card reveal">
+      <div class="message-icon">✧</div>
+      <h3>Être soi-même</h3>
+      <p class="hint">Ouvrir le message +</p>
+      <p class="message-text">
+        J’aime le fait qu’avec toi, je n’ai pas besoin de chercher
+        quoi dire ni de faire semblant d’être quelqu’un d’autre.
+        Je peux simplement être moi. Et crois-moi, c’est quelque
+        chose que je ne prends pas pour acquis.
+      </p>
+    </article>
+
+    <article class="message-card reveal">
+      <div class="message-icon">♡</div>
+      <h3>Pour longtemps</h3>
+      <p class="hint">Ouvrir le message +</p>
+      <p class="message-text">
+        Parfois, je me dis que j'ai vraiment de la chance de t'avoir
+        rencontrée. Je ne sais pas ce que l'avenir nous réserve,
+        mais j'espère sincèrement qu'il nous permettra de vivre encore
+        beaucoup de belles choses ensemble. Parce que je n'ai pas envie
+        que notre amitié soit seulement une belle partie de ma vie,
+        j'aimerais qu'elle continue d'en faire partie encore longtemps. ♡
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="letter-section" id="lettre">
+  <div class="section-heading reveal">
+    <p class="kicker">Une lettre rien que pour toi</p>
+    <h2>Ce que je ne veux pas oublier de te dire</h2>
+  </div>
+
+  <article class="envelope reveal">
+    <div class="letter-top">À MA BRODEUR ♡</div>
+    <h3 class="letter-title">Ma Brodeur,</h3>
+    <div class="letter-body">
+      <p>
+        Je ne sais pas toujours trouver les mots justes pour dire
+        ce que les gens comptent pour moi. Mais aujourd'hui,
+        j'avais besoin de te le dire, à toi.
+      </p>
+      <p>
+        Tu n'es pas juste une amie pour moi. Tu as une place
+        particulière dans mon cœur, une place que personne d'autre n'a.
+      </p>
+      <p>
+        Merci pour tout ce qu'on partage. Pour tes rires qui me font
+        du bien, pour nos conversations où je peux être moi-même
+        sans faire semblant, et même pour ces petits moments tout
+        simples qui, avec toi, deviennent de beaux souvenirs que
+        je garde précieusement.
+      </p>
+      <p>
+        Merci d'être cette personne à qui je peux tout dire.
+        Celle qui m'écoute, qui me comprend, et qui est là.
+      </p>
+      <p>
+        Je remercie Jéhovah de t'avoir mise sur mon chemin.
+        Je sais que ce n'est pas un hasard. Et je prie pour que
+        notre amitié continue de grandir, qu'elle reste sincère,
+        joyeuse, et qu'on se crée encore plein de souvenirs ensemble.
+      </p>
+      <p>
+        S'il te plaît, n'oublie jamais ça : tu es importante pour moi.
+        Vraiment importante. Et tu auras toujours ta place,
+        bien à toi, dans mon cœur.
+      </p>
+    </div>
+    <div class="signature">Avec toute mon affection ♡</div>
+  </article>
+</section>
+
+<section class="final-section">
+  <p class="kicker">Et ce n'est pas la dernière page…</p>
+  <h2>Notre histoire continue.</h2>
+  <p>
+    Il reste encore tant de conversations, de rires, de souvenirs
+    et de beaux moments à vivre. Ce site ne raconte qu'une partie
+    de notre histoire.
   </p>
-</section>
-
-<section class="gallery-section">
-  <div class="section-title">
-    <small id="gallerySmall">Nos petits souvenirs</small>
-    <h2 id="galleryTitle">Une collection de nous ♡</h2>
-  </div>
-
-  <div class="gallery">
-
-    <div class="photo" style="--rotation:-2deg">
-      <img src="photo1.jpg.png" alt="Souvenir 1">
-      <p>Un joli souvenir ♡</p>
-    </div>
-
-    <div class="photo" style="--rotation:2deg">
-      <img src="photo2.jpg.png" alt="Souvenir 2">
-      <p>Nous deux ♡</p>
-    </div>
-
-    <div class="photo" style="--rotation:-1deg">
-      <img src="photo3.jpg.png" alt="Souvenir 3">
-      <p>Un moment précieux</p>
-    </div>
-
-    <div class="photo" style="--rotation:2deg">
-      <img src="photo4.jpg.png" alt="Souvenir 4">
-      <p>À garder longtemps</p>
-    </div>
-
-    <div class="photo" style="--rotation:1deg">
-      <img src="photo5.jpg.png" alt="Souvenir 5">
-      <p>Notre histoire ♡</p>
-    </div>
-
-    <div class="photo" style="--rotation:-2deg">
-      <img src="photo6.jpg .png" alt="Souvenir 6">
-      <p>Un instant à nous</p>
-    </div>
-
-    <div class="photo" style="--rotation:2deg">
-      <img src="photo7.jpg.png" alt="Souvenir 7">
-      <p>Des souvenirs heureux</p>
-    </div>
-
-    <div class="photo" style="--rotation:-1deg">
-      <img src="photo8.jpg.png" alt="Souvenir 8">
-      <p>Une belle complicité</p>
-    </div>
-
-    <div class="photo" style="--rotation:2deg">
-      <img src="photo9.jpg.png" alt="Souvenir 9">
-      <p>Encore nous ♡</p>
-    </div>
-
-    <div class="photo" style="--rotation:-2deg">
-      <img src="photo10.jpg .png" alt="Souvenir 10">
-      <p>Un souvenir de plus</p>
-    </div>
-
-    <div class="photo" style="--rotation:1deg">
-      <img src="photo11.jpg.png" alt="Souvenir 11">
-      <p>Ces petits moments</p>
-    </div>
-
-    <div class="photo" style="--rotation:-1deg">
-      <img src="photo12.jpg.png" alt="Souvenir 12">
-      <p>Précieux à mes yeux</p>
-    </div>
-
-    <div class="photo" style="--rotation:2deg">
-      <img src="photo13.jpg .png" alt="Souvenir 13">
-      <p>Une amitié à part</p>
-    </div>
-
-    <div class="photo" style="--rotation:-2deg">
-      <img src="photo14.jpg .png" alt="Souvenir 14">
-      <p>Un sourire de plus</p>
-    </div>
-
-    <div class="photo" style="--rotation:1deg">
-      <img src="photo15.jpg .png" alt="Souvenir 15">
-      <p>Nos beaux instants</p>
-    </div>
-
-    <div class="photo" style="--rotation:-1deg">
-      <img src="photo16.jpg .png" alt="Souvenir 16">
-      <p>Des moments uniques</p>
-    </div>
-
-    <div class="photo" style="--rotation:2deg">
-      <img src="photo17.jpg .png" alt="Souvenir 17">
-      <p>Encore un souvenir ♡</p>
-    </div>
-
-    <div class="photo" style="--rotation:-2deg">
-      <img src="photo18.jpg .png" alt="Souvenir 18">
-      <p>Avec toi, toujours</p>
-    </div>
-
-    <div class="photo" style="--rotation:1deg">
-      <img src="photo19.jpg.png" alt="Souvenir 19">
-      <p>Un moment précieux ♡</p>
-    </div>
-
-    <div class="photo" style="--rotation:-1deg">
-      <img src="photo20.jpg .png" alt="Souvenir 20">
-      <p>Notre complicité</p>
-    </div>
-
-    <div class="photo" style="--rotation:2deg">
-      <img src="photo21.jpg .png" alt="Souvenir 21">
-      <p>À ne jamais oublier</p>
-    </div>
-
-    <div class="photo" style="--rotation:-2deg">
-      <img src="photo22.jpg .jpeg" alt="Souvenir 22">
-      <p>One and Only ♡</p>
-    </div>
-
-  </div>
-</section>
-
-<section>
-  <div class="section-title">
-    <small id="messageSmall">Quelques mots pour toi</small>
-    <h2 id="messageTitle">Parce que tu comptes ♡</h2>
-  </div>
-
-  <div class="messages">
-    <div class="message">
-      <p>Une belle amitié ne se mesure pas au nombre de moments passés ensemble, mais à la valeur qu'ils prennent dans nos cœurs.</p>
-      <span>♡</span>
-    </div>
-
-    <div class="message">
-      <p>Il y a des personnes qu'on rencontre, et d'autres qu'on remercie d'avoir rencontrées.</p>
-      <span>♡</span>
-    </div>
-
-    <div class="message">
-      <p>Et toi, tu fais partie de ces personnes que je suis heureuse d'avoir dans ma vie.</p>
-      <span>♡</span>
-    </div>
-  </div>
-</section>
-
-<section class="letter-section">
-  <div class="section-title">
-    <small id="letterSmall">Un mot du cœur</small>
-    <h2 id="letterTitle">Une lettre pour toi</h2>
-  </div>
-
-  <div class="letter-card">
-    <h3>Ma Brodeur ♡</h3>
-
-    <div class="letter-content">
-      <p>Ma Brodeur,</p>
-
-      <p>Je ne sais pas toujours trouver les mots justes pour dire ce que les gens comptent pour moi. Mais aujourd'hui, j'avais besoin de te le dire, à toi.</p>
-
-      <p>Tu n'es pas juste une amie pour moi. Tu as une place particulière dans mon cœur, une place que personne d'autre n'a.</p>
-
-      <p>Merci pour tout ce qu'on partage. Pour tes rires qui me font du bien, pour nos conversations où je peux être moi-même sans faire semblant, et même pour ces petits moments tout simples qui, avec toi, deviennent de beaux souvenirs que je garde précieusement.</p>
-
-      <p>Merci d'être cette personne à qui je peux tout dire. Celle qui m'écoute, qui me comprend, et qui est là.</p>
-
-      <p>Je remercie Jéhovah de t'avoir mise sur mon chemin. Je sais que ce n'est pas un hasard. Et je prie pour que notre amitié continue de grandir, qu'elle reste sincère, joyeuse, et qu'on se crée encore plein de souvenirs ensemble.</p>
-
-      <p>S'il te plaît, n'oublie jamais ça : tu es importante pour moi. Vraiment importante. Et tu auras toujours ta place, bien à toi, dans mon cœur.</p>
-
-      <div class="letter-signature">Avec toute mon affection ♡</div>
-    </div>
-  </div>
+  <div class="final-heart">♡</div>
 </section>
 
 <footer>
-  <p>One and Only Brodeur ♡</p>
-  <small id="footerText">Une amitié que je garde précieusement</small>
+  FAIT AVEC BEAUCOUP D'AFFECTION · ONE & ONLY BRODEUR ♡
 </footer>
 
 <script>
-let english = false;
+window.addEventListener("load",()=>{
+  setTimeout(()=>document.getElementById("loader").classList.add("hide"),700);
+});
 
-function toggleLanguage() {
-  english = !english;
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+menuBtn.addEventListener("click",()=>{
+  navLinks.classList.toggle("open");
+});
+navLinks.querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click",()=>navLinks.classList.remove("open"));
+});
 
-  document.getElementById("eyebrow").textContent =
-    english ? "A precious friendship" : "Une amitié précieuse";
+const revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
 
-  document.getElementById("heroText").textContent =
-    english
-    ? "Some people make life more beautiful simply by being part of it. You are one of those people."
-    : "Certaines personnes rendent la vie plus belle simplement en en faisant partie. Tu es l'une de ces personnes.";
+document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
 
-  document.getElementById("scrollText").textContent =
-    english ? "Scroll to discover ↓" : "Fais défiler pour découvrir ↓";
+document.querySelectorAll(".message-card").forEach(card=>{
+  card.addEventListener("click",()=>{
+    card.classList.toggle("open");
+  });
+});
 
-  document.getElementById("introSmall").textContent =
-    english ? "A little thought" : "Une petite pensée";
+const lightbox=document.getElementById("lightbox");
+const lightboxImg=document.getElementById("lightboxImg");
 
-  document.getElementById("introTitle").textContent =
-    english ? "To my Brodeur" : "À ma Brodeur";
+document.querySelectorAll(".photo img").forEach(img=>{
+  img.addEventListener("click",()=>{
+    lightboxImg.src=img.src;
+    lightbox.classList.add("show");
+  });
+});
 
-  document.getElementById("introText").textContent =
-    english
-    ? "Some encounters become memories, and some memories hold a special place in our hearts. This little page celebrates the moments we share and our beautiful friendship."
-    : "Il y a des rencontres qui deviennent des souvenirs, et des souvenirs qui prennent une place particulière dans le cœur. Cette petite page est une façon de célébrer tous ces moments que nous partageons et cette belle amitié.";
-
-  document.getElementById("gallerySmall").textContent =
-    english ? "Our little memories" : "Nos petits souvenirs";
-
-  document.getElementById("galleryTitle").textContent =
-    english ? "A collection of us ♡" : "Une collection de nous ♡";
-
-  document.getElementById("messageSmall").textContent =
-    english ? "A few words for you" : "Quelques mots pour toi";
-
-  document.getElementById("messageTitle").textContent =
-    english ? "Because you matter ♡" : "Parce que tu comptes ♡";
-
-  document.getElementById("letterSmall").textContent =
-    english ? "A message from the heart" : "Un mot du cœur";
-
-  document.getElementById("letterTitle").textContent =
-    english ? "A letter for you" : "Une lettre pour toi";
-
-  document.getElementById("footerText").textContent =
-    english ? "A friendship I treasure" : "Une amitié que je garde précieusement";
+function closeLightbox(){
+  lightbox.classList.remove("show");
+  lightboxImg.src="";
 }
+document.getElementById("closeLightbox").addEventListener("click",closeLightbox);
+lightbox.addEventListener("click",e=>{
+  if(e.target===lightbox)closeLightbox();
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")closeLightbox();
+});
 
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.className = "floating-heart";
-  heart.textContent = "♡";
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (12 + Math.random() * 18) + "px";
-  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
-
+function createHeart(){
+  const heart=document.createElement("span");
+  heart.className="floating-heart";
+  heart.textContent=Math.random()>.5?"♡":"✧";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(12+Math.random()*17)+"px";
+  heart.style.animationDuration=(9+Math.random()*9)+"s";
   document.body.appendChild(heart);
-
-  setTimeout(() => {
-    heart.remove();
-  }, 8000);
+  setTimeout(()=>heart.remove(),18000);
 }
-
-setInterval(createHeart, 1400);
+setInterval(createHeart,1800);
 </script>
 
 </body>
